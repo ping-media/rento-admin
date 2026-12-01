@@ -166,10 +166,12 @@ const RideSummary = ({
       <div className="text-xs">
         {appliedPlans?.length > 0 && (
           <>
-            <span>
-              {appliedPlans[0]?.days} Days Package ₹{appliedPlans[0]?.planPrice}{" "}
-              {`x ${appliedPlans[0]?.count}`}
-            </span>
+            {appliedPlans.map((a, index) => (
+              <span key={index}>
+                {a?.days} Days Package ₹{a?.planPrice} x {a?.count}
+                {index !== appliedPlans.length - 1 && " | "}
+              </span>
+            ))}
             <span
               className={`mx-2 ${
                 weekend?.length > 0 || weekDays?.length > 0
