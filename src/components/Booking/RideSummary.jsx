@@ -22,7 +22,7 @@ const ExtendSummary = ({
     Number(item?.addOnAmount ?? 0) + Number(item?.addonTax ?? 0);
 
   return (
-    <div className="p-2 mb-2 rounded-md bg-theme/10">
+    <div className="p-2 mb-2 rounded-xl bg-theme/10">
       <div className="w-full flex items-center justify-between">
         <div>
           <span className="text-sm font-semibold capitalize">
@@ -125,7 +125,7 @@ const RideSummary = ({
     mainBookingDuration || (weekDays?.length ?? 0) + (weekend?.length ?? 0);
 
   return (
-    <div className="p-2 mb-2 rounded-md bg-theme/10">
+    <div className="p-2 mb-2 rounded-xl bg-theme/10">
       <div className="w-full flex items-center justify-between">
         <div>
           <div>
