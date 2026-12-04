@@ -41,7 +41,7 @@ const CreateNewAndUpdateForm = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const [formLoading, setFormLoading] = useState(false);
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const { loading, vehicleMaster, tempIds } = useSelector(
     (state) => state.vehicles,
   );
@@ -50,7 +50,7 @@ const CreateNewAndUpdateForm = () => {
     <Navigate to={`/all-managers/${response?.data?._id}`} />;
   };
 
-  const convert = useConvertCustomerToManager({ token, onSuccess: redirectFn });
+  const convert = useConvertCustomerToManager({ onSuccess: redirectFn });
 
   const isId = Boolean(id?.trim());
 
@@ -69,13 +69,13 @@ const CreateNewAndUpdateForm = () => {
     fetchVehicleMasterById(
       dispatch,
       id,
-      token,
+      null,
       location?.pathname.includes("/all-users/") ||
         location.pathname.includes("/all-managers/")
         ? "/getDocument?userId="
         : endPointBasedOnURL[modifyUrl(location.pathname).replace("/", "")],
     );
-  }, [dispatch, id, token]);
+  }, [dispatch, id]);
 
   // Dynamically select the form to render based on the URL
   const getFormType = () => {
@@ -230,7 +230,7 @@ const CreateNewAndUpdateForm = () => {
               event,
               dispatch,
               setFormLoading,
-              token,
+              null,
               navigate,
               tempIds,
               removeTempIds,

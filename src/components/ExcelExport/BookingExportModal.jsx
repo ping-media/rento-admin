@@ -65,7 +65,7 @@ const BookingExportModal = ({
   reportName = "Booking",
   extraParams = {}, // for example { stationId }
 }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [preset, setPreset] = useState("today");
   const [range, setRange] = useState(undefined);
   const [loading, setLoading] = useState(false);
@@ -106,7 +106,10 @@ const BookingExportModal = ({
       do {
         if (cursor) params.set("cursor", cursor);
 
-        const res = await getFullData(`${endpoint}?${params}`, token);
+        const res = await getFullData(
+          `${endpoint}?${params}`,
+          // token
+        );
 
         if (res?.status !== 200) {
           setError(res?.data?.message || "Unable to get data! try again");

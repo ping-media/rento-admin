@@ -715,6 +715,15 @@ const formatMilliseconds = (ms) => {
   });
 };
 
+// safe value per persisted key when decryption fails
+const PERSIST_FALLBACKS = {
+  isAuthenticated: false,
+  loggedInRole: "",
+  user: null,
+  currentUser: null,
+  userStation: null,
+};
+
 const encryptedAdminTransform = createTransform(
   // transform state on its way to being serialized and persisted
   (inboundState) => {
@@ -726,7 +735,7 @@ const encryptedAdminTransform = createTransform(
   },
 
   // transform state being rehydrated
-  (outboundState) => {
+  (outboundState, key) => {
     try {
       const bytes = CryptoJS.AES.decrypt(
         outboundState,
@@ -736,7 +745,8 @@ const encryptedAdminTransform = createTransform(
       return JSON.parse(decryptedStr);
     } catch (error) {
       console.error("Failed to decrypt admin state:", error);
-      return { email: null, userName: null, role: null, id: null };
+      // return { email: null, userName: null, role: null, id: null };
+      return PERSIST_FALLBACKS[key] ?? null;
     }
   },
 );

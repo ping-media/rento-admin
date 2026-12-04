@@ -7,7 +7,7 @@ import { addGeneral } from "../../Redux/GeneralSlice/GeneralSlice";
 
 const GeneralTable = () => {
   const { general, loading } = useSelector((state) => state.general);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [dataLoading, setDataLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -19,7 +19,7 @@ const GeneralTable = () => {
         {
           clearSpecialDays: true,
         },
-        token
+        // token
       );
       if (response?.success === true) {
         const newData = {
@@ -32,13 +32,13 @@ const GeneralTable = () => {
       } else if (response?.success === false) {
         handleAsyncError(
           dispatch,
-          "Error while deleting from server! try again after sometime."
+          "Error while deleting from server! try again after sometime.",
         );
       }
     } catch (error) {
       handleAsyncError(
         dispatch,
-        "Error while deleting special days! try again."
+        "Error while deleting special days! try again.",
       );
     } finally {
       setDataLoading(false);

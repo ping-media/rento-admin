@@ -29,7 +29,7 @@ const RideEndModal = ({ id, setRatingActive, setWhatsappModal }) => {
   const { vehicleMaster, vehiclePickupImage } = useSelector(
     (state) => state.vehicles,
   );
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [formLoading, setFormLoading] = useState(false);
   const [endRide, SetEndRide] = useState(0);
   const [oldMeterReading, setOldMeterReading] = useState(0);
@@ -254,7 +254,8 @@ const RideEndModal = ({ id, setRatingActive, setWhatsappModal }) => {
         };
       }
 
-      const response = await postData("/rideUpdate", data, token, "put");
+      // const response = await postData("/rideUpdate", data, token, "put");
+      const response = await postData("/rideUpdate", data, null, "put");
       if (response.status === 200) {
         handleAsyncError(dispatch, "Ride completed successfully", "success");
 

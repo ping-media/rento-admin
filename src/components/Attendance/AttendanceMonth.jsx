@@ -78,7 +78,8 @@ const AttendanceMonth = ({ userId, isAdmin, refreshKey = 0 }) => {
   const [view, setView] = useState(null);
 
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
+  const { isAuthenticated } = useSelector((state) => state.user);
   const { month: monthParam, updateParams } = useListParams();
 
   const currentMonth = istDate().slice(0, 7);
@@ -104,10 +105,11 @@ const AttendanceMonth = ({ userId, isAdmin, refreshKey = 0 }) => {
     try {
       const params = new URLSearchParams({ month });
       if (isAdmin) params.set("userId", userId);
-      const res = await getFullData(
-        `/attendance/month?${params.toString()}`,
-        token,
-      );
+      const res = await getFullData(`/attendance/month?${params.toString()}`);
+      // const res = await getFullData(
+      //   `/attendance/month?${params.toString()}`,
+      //   token,
+      // );
       const body = res?.data;
       if (res?.status == 200 && body?.status === 200) {
         setData(body.data);
@@ -121,7 +123,8 @@ const AttendanceMonth = ({ userId, isAdmin, refreshKey = 0 }) => {
     } finally {
       setLoading(false);
     }
-  }, [userId, isAdmin, month, token, dispatch]);
+    // }, [userId, isAdmin, month, token, dispatch]);
+  }, [userId, isAdmin, month, isAuthenticated, dispatch]);
 
   useEffect(() => {
     load();
@@ -130,11 +133,15 @@ const AttendanceMonth = ({ userId, isAdmin, refreshKey = 0 }) => {
   const saveWeeklyOff = async () => {
     setSavingOff(true);
     try {
-      const response = await postData(
-        "/change-user-profile",
-        { _id: userId, weeklyOff: weeklyOffValue },
-        token,
-      );
+      const response = await postData("/change-user-profile", {
+        _id: userId,
+        weeklyOff: weeklyOffValue,
+      });
+      // const response = await postData(
+      //   "/change-user-profile",
+      //   { _id: userId, weeklyOff: weeklyOffValue },
+      //   token,
+      // );
       if (response?.status === 200) {
         handleAsyncError(dispatch, "Weekly off updated", "success");
         load();

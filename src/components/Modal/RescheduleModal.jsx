@@ -48,7 +48,7 @@ const RescheduleModal = () => {
   const dispatch = useDispatch();
   const { isRescheduleModalActive } = useSelector((state) => state.sideBar);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [formLoading, setFormLoading] = useState(false);
   //   data
   const [pickupDate, setPickupDate] = useState(formattedDate());
@@ -126,7 +126,7 @@ const RescheduleModal = () => {
           BookingStartDateAndTime: dbBookingStartDateAndTime,
           BookingEndDateAndTime: dbBookingEndDateAndTime,
         },
-        token,
+        // token,
       );
       if (response?.success) {
         let data = {};

@@ -5,7 +5,8 @@ import { getFullData } from "../../Data/index";
 import ArrowSelect from "../InputAndDropdown/ArrowSelect";
 
 const AttendancePersonFilter = ({ onNavigate, variant = "default" }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
+  const { isAuthenticated } = useSelector((state) => state.user);
   const { attendanceUser, updateParams } = useListParams();
   const [people, setPeople] = useState([]);
 
@@ -14,14 +15,15 @@ const AttendancePersonFilter = ({ onNavigate, variant = "default" }) => {
       try {
         const res = await getFullData(
           "/admin/getAllUsers?userType=manager&status=active&page=1&limit=200",
-          token,
+          // token,
         );
         setPeople(res?.data?.data || []);
       } catch (error) {
         setPeople([]);
       }
     })();
-  }, [token]);
+    // }, [token]);
+  }, [isAuthenticated]);
 
   const handleClear = () => {
     updateParams({ attendanceUser: "" });

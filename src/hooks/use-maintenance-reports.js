@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import useListParams from "./use-list-params";
 import useStationOptions from "./use-station-options";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { getData } from "../Data/index";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 
@@ -14,7 +14,7 @@ const currentMonth = () => new Date().toLocaleDateString("en-CA").slice(0, 7);
 
 const useMaintenanceReports = () => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const {
     month: monthParam,
@@ -53,7 +53,8 @@ const useMaintenanceReports = () => {
   const load = async (url, onSuccess) => {
     setLoading(true);
     try {
-      const res = await getData(url, token);
+      // const res = await getData(url, token);
+      const res = await getData(url);
       if (res?.status === 200) onSuccess(res.data);
       else handleAsyncError(dispatch, res?.message);
     } catch (e) {
@@ -87,7 +88,7 @@ const useMaintenanceReports = () => {
     try {
       const res = await getData(
         `/maintenance-report/vehicle-lifetime/${vehicle.vehicleTableId}`,
-        token,
+        // token,
       );
       if (res?.status === 200) {
         setLifetime({ open: true, vehicle, data: res.data, loading: false });

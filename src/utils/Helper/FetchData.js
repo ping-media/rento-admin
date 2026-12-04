@@ -1,13 +1,13 @@
 import { getData } from "../../Data/index";
 import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { handleAsyncError } from "./handleAsyncError";
 
 function useFetch(url, dispatchFn) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [hookLoading, setHookLoading] = useState(false);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -25,7 +25,8 @@ function useFetch(url, dispatchFn) {
 
       try {
         let endpoint = url;
-        const response = await getData(endpoint, token);
+        // const response = await getData(endpoint, token);
+        const response = await getData(endpoint);
         if (response.status !== 200) {
           return handleAsyncError(dispatch, response?.message);
         }
@@ -50,9 +51,9 @@ function useFetch(url, dispatchFn) {
     return () => {
       isMounted = false;
     };
-  }, [url, token, dispatch, dispatchFn]);
+  }, [url, dispatch, dispatchFn]);
 
-  return { data, error, hookLoading, token };
+  return { data, error, hookLoading };
 }
 
 export default useFetch;

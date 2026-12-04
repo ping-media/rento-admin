@@ -20,7 +20,7 @@ const Button = ({ label = "update", disabled = false }) => (
 const TestimonialsModal = () => {
   const dispatch = useDispatch();
   const { isTestimonialModalActive } = useSelector((state) => state.sideBar);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
 
   const handleAddTestimonal = async (event) => {
@@ -33,7 +33,7 @@ const TestimonialsModal = () => {
       const response = await postData(
         "/updateGeneralTestimonial",
         { action: "add", data: result },
-        token
+        // token
       );
       if (response?.success) {
         dispatch(updateGeneralTestimonial(response?.testimonial));

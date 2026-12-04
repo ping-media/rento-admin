@@ -18,7 +18,7 @@ const AddonModal = () => {
   const dispatch = useDispatch();
   const { isAddonModalActive } = useSelector((state) => state.sideBar);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [formLoading, setFormLoading] = useState(false);
   const [selectedAddOns, setSelectedAddOns] = useState(
     vehicleMaster[0]?.bookingPrice?.extraAddonDetails || [],
@@ -83,7 +83,11 @@ const AddonModal = () => {
         addonTax: Math.round(Number(totalAddonTax)),
       };
 
-      const response = await postData("/edit-booking", data, token);
+      const response = await postData(
+        "/edit-booking",
+        data,
+        //  token
+      );
       if (response?.success) {
         const { data, timeLineData } = response;
         handleAsyncError(dispatch, "Booking Edit Successfully", "success");

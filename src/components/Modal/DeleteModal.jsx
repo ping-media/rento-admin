@@ -13,7 +13,7 @@ const DeleteModal = () => {
   const { isDeleteModalActive } = useSelector((state) => state.sideBar);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const { deletevehicleId } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const handleDelete = async () => {
     let result;
@@ -43,7 +43,7 @@ const DeleteModal = () => {
               (location?.pathname).replace("/", "") + "/delete"
             ]
           }?_id=${deletevehicleId}`,
-          token,
+          // token,
         );
       } else {
         response = await postData(
@@ -51,7 +51,7 @@ const DeleteModal = () => {
             endPointBasedOnURL[(location?.pathname).replace("/", "") + "/"]
           }?_id=${deletevehicleId}`,
           result,
-          token,
+          // token,
         );
       }
       if (response?.status != 200) {

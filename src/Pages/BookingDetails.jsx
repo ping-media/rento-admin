@@ -38,7 +38,7 @@ const MAXIMUM_WORD_COUNT = 35;
 
 const BookingDetails = () => {
   const { id } = useParams();
-  const { token, currentUser } = useSelector((state) => state.user);
+  const { isAuthenticated, currentUser } = useSelector((state) => state.user);
   const { vehicleMaster, loading } = useSelector((state) => state.vehicles);
   const [tab, setTab] = useState("customer");
   const [rateCustomer, setRateCustomer] = useState(false);
@@ -60,12 +60,12 @@ const BookingDetails = () => {
   const booking = vehicleMaster?.[0];
 
   useEffect(() => {
-    if (!bookingId || !token) return;
+    if (!bookingId || !isAuthenticated) return;
 
     fetchVehicleMasterById(
       dispatch,
       bookingId,
-      token,
+      null,
       "/getBookings",
       "/getTimelineData",
       "/getBookings",
@@ -74,7 +74,7 @@ const BookingDetails = () => {
     return () => {
       dispatch(resetUserRideInfo());
     };
-  }, [bookingId, token, dispatch, isRefresh]);
+  }, [bookingId, dispatch, isRefresh]);
 
   // // for opening cancel model
   const handleCancelBooking = useCallback(async () => {
@@ -111,7 +111,7 @@ const BookingDetails = () => {
         const isCanceled = await cancelBookingById(
           bookingId,
           data,
-          token,
+          null,
           "/cancelledBooking",
         );
         if (isCanceled === true) {
@@ -130,7 +130,7 @@ const BookingDetails = () => {
               },
             ],
           };
-          await postData("/createTimeline", timeLineData, token);
+          await postData("/createTimeline", timeLineData);
           // for updating timeline redux data
           dispatch(updateTimeLineData(timeLineData));
           handleAsyncError(dispatch, "Ride cancelled successfully", "success");
@@ -152,15 +152,7 @@ const BookingDetails = () => {
         `Note should be between ${MINIMUM_WORD_COUNT} to ${MAXIMUM_WORD_COUNT} characters`,
       );
     }
-  }, [
-    isDeleteModalActive,
-    Note,
-    booking,
-    bookingId,
-    token,
-    currentUser,
-    dispatch,
-  ]);
+  }, [isDeleteModalActive, Note, booking, bookingId, currentUser, dispatch]);
 
   if (loading || !booking) return <PreLoader />;
 

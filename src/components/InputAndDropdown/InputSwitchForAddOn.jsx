@@ -7,7 +7,7 @@ import {
 } from "../../Redux/GeneralSlice/GeneralSlice";
 
 const InputSwitchForAddOn = ({ value, id, endpoint = "/manageAddOn" }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
   //   changing the locationStatus or vehicleStatus
@@ -23,13 +23,17 @@ const InputSwitchForAddOn = ({ value, id, endpoint = "/manageAddOn" }) => {
       dispatch(
         endpoint === "/manageAddOn"
           ? updateAddOnData({ _id: id, status: newStatus })
-          : updateGSTStatus(newStatus)
+          : updateGSTStatus(newStatus),
       );
       const data =
         endpoint === "/manageAddOn"
           ? { id: id, status: newStatus }
           : { gstStatus: newStatus };
-      const response = await postData(endpoint, data, token);
+      const response = await postData(
+        endpoint,
+        data,
+        //  token
+      );
       if (response?.status != 200)
         return handleAsyncError(dispatch, response?.message);
     } catch (error) {

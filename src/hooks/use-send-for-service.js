@@ -13,7 +13,7 @@ const emptyForm = {
 
 const useSendForService = ({ onSent }) => {
   const dispatch = useDispatch();
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const isAdmin = loggedInRole === "admin";
 
   const [search, setSearch] = useState("");
@@ -35,7 +35,7 @@ const useSendForService = ({ onSent }) => {
       try {
         const res = await getData(
           `/maintenance-request/ongoing-vehicles?search=${encodeURIComponent(term)}`,
-          token,
+          // token,
         );
         if (res?.status === 200) setResults(res.data || []);
         else {
@@ -89,7 +89,7 @@ const useSendForService = ({ onSent }) => {
           readingBeforeService: reading,
           mechanicId: isAdmin && form.mechanicId ? form.mechanicId : undefined,
         },
-        token,
+        // token,
       );
       if (res?.status === 200) {
         handleAsyncError(dispatch, res.message, "success");

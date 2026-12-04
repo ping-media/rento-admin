@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import Input from "../../components/InputAndDropdown/Input";
 import React, { useState } from "react";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
@@ -23,7 +23,7 @@ const PartialPaymentEditor = ({
   vehicleMaster,
   paymentModes,
 }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -51,7 +51,11 @@ const PartialPaymentEditor = ({
 
     try {
       setLoading(true);
-      const response = await postData("/toggle-payment-mode", data, token);
+      const response = await postData(
+        "/toggle-payment-mode",
+        data,
+        //  token
+      );
       if (response.success) {
         handleAsyncError(dispatch, response.message, "success");
       } else {

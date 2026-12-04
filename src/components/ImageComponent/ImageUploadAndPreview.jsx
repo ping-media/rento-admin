@@ -27,7 +27,7 @@ const ImageUploadAndPreview = ({
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
   const [isCompressing, setIsCompressing] = useState(false);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   useEffect(() => {
     onUploadingChange?.(isCompressing);
@@ -56,7 +56,7 @@ const ImageUploadAndPreview = ({
         const responseImage = await postMultipleData(
           uploadUrl,
           formData,
-          token,
+          // token,
         );
         if (responseImage?.success) {
           const { data } = responseImage;
@@ -101,7 +101,7 @@ const ImageUploadAndPreview = ({
       const response = await postData(
         "/delete-image",
         { fileName: image?.fileName },
-        token,
+        // token,
       );
       if (!response.success) {
         return handleAsyncError(dispatch, "Unable to delete Image!");

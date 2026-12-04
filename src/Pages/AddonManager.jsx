@@ -5,14 +5,14 @@ import React, { useEffect } from "react";
 import { fetchVehicleMasterData } from "../Redux/VehicleSlice/VehicleSlice";
 
 const AddonManager = () => {
-  const { userStation, token } = useSelector((state) => state.user);
+  const { userStation } = useSelector((state) => state.user);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const dispatch = useDispatch();
 
   const fetchCollectedData = async () => {
     const response = await getData(
       `/getStationData?_id=${userStation?._id}&fetchAll=true`,
-      token
+      // token,
     );
     if (response) {
       dispatch(fetchVehicleMasterData(response?.data));

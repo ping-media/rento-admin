@@ -22,7 +22,7 @@ const ChangeBulkVehicle = ({
 }) => {
   const { isVehicleUpdateModalActive } = useSelector((state) => state.sideBar);
   const { tempIds, tempLoading } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [planMaster, setPlanMaster] = useState([]);
   const [planMasterLoading, setPlanMasterLoading] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
@@ -197,7 +197,7 @@ const ChangeBulkVehicle = ({
         dispatch,
         removeTempIds,
         restvehicleMaster: isRestData,
-        token,
+        token: null,
         handleIsHeaderChecked,
         handleCloseModal,
       });
@@ -217,7 +217,10 @@ const ChangeBulkVehicle = ({
     (async () => {
       try {
         setPlanMasterLoading(true);
-        const response = await getData("/getPlanData?page=1&limit=50", token);
+        const response = await getData(
+          "/getPlanData?page=1&limit=50",
+          //  token
+        );
         if (response.status === 200) {
           setPlanMaster(response?.data);
         } else {

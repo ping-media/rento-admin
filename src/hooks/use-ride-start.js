@@ -45,7 +45,7 @@ const useRideStart = ({
   onVehicleChange,
   setWhatsappModal,
 }) => {
-  const { token, loggedInRole, user } = useSelector((state) => state.user);
+  const { loggedInRole, user } = useSelector((state) => state.user);
   const { tempVehicleData, vehicleMaster } = useSelector(
     (state) => state.vehicles,
   );
@@ -249,7 +249,11 @@ const useRideStart = ({
         );
       }
 
-      const responseImage = await postData("/start-ride", finalFormData, token);
+      const responseImage = await postData(
+        "/start-ride",
+        finalFormData,
+        //  token
+      );
 
       if (responseImage?.status === 200) {
         setImage({
@@ -364,7 +368,11 @@ const useRideStart = ({
             },
           ],
         };
-        await postData("/createTimeline", timeLineData, token);
+        await postData(
+          "/createTimeline",
+          timeLineData,
+          //  token
+        );
         // for updating timeline redux data
         dispatch(updateTimeLineData(timeLineData));
 
@@ -416,7 +424,7 @@ const useRideStart = ({
   }, [imagesUrl]);
 
   return {
-    token,
+    token: null,
     loggedInRole,
     tempVehicleData,
     vehicleMaster,

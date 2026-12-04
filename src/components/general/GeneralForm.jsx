@@ -13,7 +13,7 @@ import { tableIcons } from "../../Data/Icons";
 
 const GeneralForm = () => {
   const { general, loading } = useSelector((state) => state.general);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [specialDaysModal, setSpecialDaysModal] = useState(false);
   const [formLoading, setFormLoading] = useState({
     weakendLoading: false,
@@ -85,7 +85,7 @@ const GeneralForm = () => {
             },
           ],
         },
-        token
+        // token
       );
       if (response.success === true) {
         const newData = {
@@ -100,7 +100,7 @@ const GeneralForm = () => {
     } catch (error) {
       handleAsyncError(
         dispatch,
-        "Unable to update special days price! try again"
+        "Unable to update special days price! try again",
       );
     } finally {
       setFormLoading((prev) => ({ ...prev, specialDaysLoading: false }));

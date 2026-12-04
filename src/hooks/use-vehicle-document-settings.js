@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { getData, patchData } from "../Data/index";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 
@@ -8,7 +8,7 @@ const getMessage = (res, fallback = "Something went wrong") =>
 
 const useVehicleDocumentSettings = (enabled = true) => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const [settings, setSettings] = useState(null); // { allowCustomerView, visibleDocumentTypes }
   const [loading, setLoading] = useState(true);
@@ -22,7 +22,10 @@ const useVehicleDocumentSettings = (enabled = true) => {
 
     setLoading(true);
     try {
-      const res = await getData("/vehicle-document-settings", token);
+      const res = await getData(
+        "/vehicle-document-settings",
+        //  token
+      );
       if (res?.success) setSettings(res.data);
       else
         handleAsyncError(dispatch, getMessage(res, "Unable to load settings"));
@@ -31,7 +34,7 @@ const useVehicleDocumentSettings = (enabled = true) => {
     } finally {
       setLoading(false);
     }
-  }, [token, enabled]);
+  }, [enabled]);
 
   useEffect(() => {
     loadSettings();
@@ -41,7 +44,11 @@ const useVehicleDocumentSettings = (enabled = true) => {
   const saveSettings = async (changes) => {
     try {
       setSaving(true);
-      const res = await patchData("/vehicle-document-settings", changes, token);
+      const res = await patchData(
+        "/vehicle-document-settings",
+        changes,
+        //  token
+      );
       if (res?.success) {
         setSettings((prev) => ({ ...prev, ...res.data }));
         return true;

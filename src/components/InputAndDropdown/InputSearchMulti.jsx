@@ -14,7 +14,7 @@ const InputSearchMulti = ({
   disabled = false,
   require = false,
   name,
-  token,
+  // token,
   setValueChanger, // receives an array of ids
   isAdmin = true,
   skipRouteFilter = false,
@@ -27,13 +27,13 @@ const InputSearchMulti = ({
 
   const { inputValue, isSearching, tempVehicleData, filteredUsers, search } =
     useUserSearch({
-      token,
+      // token,
       isManagerSearch: isAdmin,
       skipRouteFilter,
       checkAssignment,
     });
   const convert = useConvertCustomerToManager({
-    token,
+    // token,
     onSuccess: () => search(inputValue), // refresh the list, they now show up as a manager
   });
 
@@ -80,7 +80,12 @@ const InputSearchMulti = ({
     (async () => {
       setUserLoading(true);
       const responses = await Promise.all(
-        ids.map((id) => getData(`/admin/getAllUsers?_id=${id}`, token)),
+        ids.map((id) =>
+          getData(
+            `/admin/getAllUsers?_id=${id}`,
+            //  token
+          ),
+        ),
       );
       setSelected(
         responses

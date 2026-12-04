@@ -3,7 +3,7 @@ import useAvailableVehicles from "../../hooks/use-available-vehicles";
 import SelectDropDownVehicle from "./SelectDropDownVehicle";
 import { UnblockDialog } from "../../components/VehicleDetails/VehicleGroupUpdate";
 import { formatLocalTimeIntoISO } from "../../utils";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 import { postData } from "../../Data";
 
@@ -17,7 +17,7 @@ const VehicleSearchInput = ({
   cachedVehicles = null,
   onVehiclesCached = null,
 }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const [search, setSearch] = useState("");
   const [unblockTarget, setUnblockTarget] = useState(null);
@@ -70,7 +70,7 @@ const VehicleSearchInput = ({
       const response = await postData(
         "/maintenanceVehicle",
         { maintenanceIds: [unblockTarget.maintenanceId], endDate },
-        token,
+        // token,
       );
       if (response?.success === true) {
         handleAsyncError(dispatch, response?.message, "success");

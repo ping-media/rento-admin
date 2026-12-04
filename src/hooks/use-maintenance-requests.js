@@ -19,7 +19,7 @@ export const TYPE_OPTIONS = [["", "All types"], ...REPAIR_TYPES];
 const useMaintenanceRequests = () => {
   const dispatch = useDispatch();
   const { withStation } = useStationScope();
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const isAdmin = loggedInRole === "admin";
 
   const [rows, setRows] = useState([]);
@@ -54,7 +54,7 @@ const useMaintenanceRequests = () => {
 
       const res = await getData(
         withStation(`/maintenance-request/list?${q}`),
-        token,
+        // token,
       );
       if (res?.status === 200) {
         setRows(res.data || []);
@@ -82,14 +82,15 @@ const useMaintenanceRequests = () => {
       try {
         const res = await getFullData(
           "/getStationData?page=1&limit=200",
-          token,
+          // token,
         );
         setStations(res?.data?.data || []);
       } catch (e) {
         setStations([]);
       }
     })();
-  }, [isAdmin, token]);
+    // }, [isAdmin, token]);
+  }, [isAdmin]);
 
   const setFilter = (key, value) => updateParams({ [key]: value }); // page resets automatically
   const hasFilters = !!(repairStatus || repairType || stationId || searchTerm);

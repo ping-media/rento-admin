@@ -30,9 +30,7 @@ const transformReportRows = (rows) => {
 
 const useTransactionReport = () => {
   const [loading, setLoading] = useState(false);
-  const { loggedInRole, userStation, token } = useSelector(
-    (state) => state.user,
-  );
+  const { loggedInRole, userStation } = useSelector((state) => state.user);
 
   const downloadReport = async ({ date, startDate, endDate }) => {
     try {
@@ -48,7 +46,7 @@ const useTransactionReport = () => {
 
       const res = await getData(
         `/getTransactionReport?${params}${stationParam}`,
-        token,
+        // token,
       );
 
       if (res?.status !== 200 || !res?.data?.rows?.length) {

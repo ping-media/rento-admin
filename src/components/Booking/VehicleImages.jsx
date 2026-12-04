@@ -14,7 +14,7 @@ const VehicleImages = ({
   canReplace = false,
 }) => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [replaceTarget, setReplaceTarget] = useState(null);
 
   const rawFiles =
@@ -42,7 +42,7 @@ const VehicleImages = ({
       const response = await postMultipleData(
         "/replace-pickup-image",
         formData,
-        token,
+        // token,
       );
 
       if (!response?.success) {

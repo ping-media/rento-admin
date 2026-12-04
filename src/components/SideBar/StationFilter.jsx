@@ -1,16 +1,19 @@
 import SelectDropDown from "../../components/InputAndDropdown/SelectDropDown";
 import { getData } from "../../Data";
 import React, { useCallback, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+// import { useSelector } from "react-redux";
 
 const StationFilter = ({ stationId, setStationId, compact = false }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [stations, setStations] = useState(null);
   const [resetDropdown, setResetDropdown] = useState(false);
 
   const fetchStation = useCallback(async () => {
     try {
-      const response = await getData("/getStationData?page=1&limit=100", token);
+      const response = await getData(
+        "/getStationData?page=1&limit=100",
+        //  token
+      );
       if (response?.status === 200) {
         setStations(response?.data);
       }

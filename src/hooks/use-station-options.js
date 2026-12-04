@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+// import { useSelector } from "react-redux";
 import { getFullData } from "../Data/index";
 
 const useStationOptions = (enabled = true) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [stations, setStations] = useState([]);
 
   useEffect(() => {
@@ -12,14 +12,14 @@ const useStationOptions = (enabled = true) => {
       try {
         const res = await getFullData(
           "/getStationData?page=1&limit=200",
-          token,
+          // token,
         );
         setStations(res?.data?.data || []);
       } catch (e) {
         setStations([]);
       }
     })();
-  }, [enabled, token]);
+  }, [enabled]);
 
   return stations;
 };

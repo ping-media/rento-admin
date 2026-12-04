@@ -9,7 +9,7 @@ const LIMIT = 10;
 const useServiceHistory = (vehicleTableId) => {
   const dispatch = useDispatch();
   const { withStation } = useStationScope();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -25,7 +25,7 @@ const useServiceHistory = (vehicleTableId) => {
         withStation(
           `/maintenance-request/history/${vehicleTableId}?page=${p}&limit=${LIMIT}`,
         ),
-        token,
+        // token,
       );
       if (res?.status === 200) {
         setItems((prev) => (p === 1 ? res.data : [...prev, ...res.data]));

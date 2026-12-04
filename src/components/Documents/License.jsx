@@ -8,7 +8,7 @@ import ImageUploadAndPreview from "../../components/ImageComponent/ImageUploadAn
 
 const License = () => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const { id } = useParams();
   const [formLoading, setFormLoading] = useState(false);
   const [imagesUrl, setImageUrl] = useState({
@@ -29,7 +29,7 @@ const License = () => {
     setFormLoading(true);
     e.preventDefault();
     const isAnyImageMissing = Object.values(imagesUrl).some(
-      (value) => value === ""
+      (value) => value === "",
     );
     if (isAnyImageMissing) {
       return handleAsyncError(dispatch, "All Images Required!.");
@@ -56,7 +56,7 @@ const License = () => {
     if (!hasFiles) {
       return handleAsyncError(
         dispatch,
-        "Unable to upload! No images provided."
+        "Unable to upload! No images provided.",
       );
     }
 
@@ -67,7 +67,7 @@ const License = () => {
       const response = await postMultipleData(
         "/uploadDocument",
         finalFormData,
-        token
+        // token
       );
       if (response?.status == 200) {
         handleAsyncError(dispatch, response?.message, "success");

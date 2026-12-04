@@ -26,7 +26,7 @@ const BookingDetailsButton = ({
   const { isUploadPickupImageActive } = useSelector((state) => state.sideBar);
   const [reminderLoading, setReminderLoading] = useState(false);
   const [loadingStates, setLoadingStates] = useState({});
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const diffData = useMemo(
@@ -94,7 +94,7 @@ const BookingDetailsButton = ({
       setReminderLoading(true);
       const response = await getData(
         `/booking/${booking?._id}/reminder-link`,
-        token,
+        // token,
       );
       if (response?.status === 200 && response?.whatsappUrl) {
         handleWhatsappLink(

@@ -11,7 +11,8 @@ import { Link } from "react-router-dom";
 import { DetailsStatusRow } from "../../components/Skeleton/DetailSkeleton";
 
 const BookingUserDetails = ({ data, user }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
+  const { isAuthenticated } = useSelector((state) => state.user);
   const { userDocuments } = useSelector((state) => state.vehicles);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
@@ -28,7 +29,10 @@ const BookingUserDetails = ({ data, user }) => {
 
     try {
       setLoading(true);
-      const response = await getData(`/getDocument?userId=${userId}`, token);
+      const response = await getData(
+        `/getDocument?userId=${userId}`,
+        // token
+      );
       if (response?.status !== 200) {
         return handleAsyncError(dispatch, response?.message);
       }
@@ -39,7 +43,8 @@ const BookingUserDetails = ({ data, user }) => {
     } finally {
       setLoading(false);
     }
-  }, [userId, token, userDocuments, loading, dispatch]);
+    // }, [userId, token, userDocuments, loading, dispatch]);
+  }, [userId, isAuthenticated, userDocuments, loading, dispatch]);
 
   useEffect(() => {
     if (!userId) return;

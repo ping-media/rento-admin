@@ -10,7 +10,7 @@ const InputVehicleSearch = ({
   disabled = false,
   require = false,
   name,
-  token,
+  token = null,
   suggestedData,
   setSuggestionData,
   setValueChanger,
@@ -39,7 +39,7 @@ const InputVehicleSearch = ({
       if (value) {
         const data = await fetchUserDataBasedOnQuery(
           `/getAllVehiclesData?search=${value}`,
-          token
+          null,
         );
         setSuggestionData(data);
       }
@@ -64,7 +64,7 @@ const InputVehicleSearch = ({
         setUserLoading(true);
         const response = await getData(
           `/getAllVehiclesData?_id=${value}`,
-          token
+          // token
         );
         if (response.status == 200) {
           const data = response?.data;

@@ -34,7 +34,7 @@ const FILTER_OPTIONS = [
 ];
 
 const DailyTransactionsCard = ({
-  token,
+  // token,
   loggedInRole,
   stationId,
   selectedMonth,
@@ -99,7 +99,7 @@ const DailyTransactionsCard = ({
   const [loadingMore, setLoadingMore] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
+    // if (!token) return;
     let cancelled = false;
 
     const load = async () => {
@@ -114,7 +114,7 @@ const DailyTransactionsCard = ({
       try {
         const res = await getData(
           `/getGraphDayDetail?${baseQuery}&page=${page}&limit=${PAGE_SIZE}`,
-          token,
+          // token,
         );
         if (cancelled) return;
         if (res?.status === 200) {
@@ -137,7 +137,8 @@ const DailyTransactionsCard = ({
     return () => {
       cancelled = true;
     };
-  }, [token, baseQuery, page]);
+    // }, [token, baseQuery, page]);
+  }, [baseQuery, page]);
 
   const viewLabel =
     view === "today"

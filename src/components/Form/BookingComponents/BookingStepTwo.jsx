@@ -26,7 +26,7 @@ const BookingStepTwo = ({
   const [CouponLoading, setCouponLoading] = useState(false);
   const [isPlanApplied, setIsPlanApplied] = useState(false);
   const [applyLoading, setApplyLoading] = useState(false);
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const [bookingDuration, setBookingDuration] = useState(0);
   const [selectedAddOns, setSelectedAddOns] = useState([]);
@@ -146,7 +146,10 @@ const BookingStepTwo = ({
         if (vehiclesFilter.couponName) {
           endpoint = `/getCoupons?search=${vehiclesFilter.couponName}&page=1&limit=25`;
         }
-        const response = await getData(endpoint, token);
+        const response = await getData(
+          endpoint,
+          //  token
+        );
         if (response?.status === 200) {
           setCouponData(response?.data);
         }
@@ -175,7 +178,7 @@ const BookingStepTwo = ({
                 : Number(stepTwoData?.bookingPrice),
             isExtra: applyLoading,
           },
-          token,
+          // token,
         );
         if (response?.status === 200) {
           appliedCouponRef.current = coupon?.couponId;

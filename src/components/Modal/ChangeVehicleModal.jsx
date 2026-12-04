@@ -18,7 +18,7 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
   const { vehiclesFilter } = useSelector((state) => state.pagination);
   const [freeVehicles, setFreeVehicles] = useState([]);
   const [selectedVehicle, setSelectedVehicle] = useState(null);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [vehicleId, setVehicleId] = useState("");
   const [previewData, setPreviewData] = useState(null);
   const [previewLoading, setPreviewLoading] = useState(false);
@@ -90,7 +90,8 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
           endpoint = `/getAllVehiclesAvailable?stationId=${bookingData?.stationId}&search=${vehiclesFilter?.bookingVehicleName}&BookingStartDateAndTime=${currentDateAndTime}&BookingEndDateAndTime=${bookingData?.BookingEndDateAndTime}&excludeBookingId=${bookingData?._id}&page=1&limit=100`;
         }
 
-        const response = await getData(endpoint, token);
+        // const response = await getData(endpoint, token);
+        const response = await getData(endpoint);
         if (response?.status === 200) {
           setFreeVehicles(response?.data);
         } else {
@@ -135,7 +136,7 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
       const response = await postData(
         "/vehicleChangePreview",
         { booking_id: bookingData?._id, newVehicleTableId: vehicleId },
-        token,
+        // token,
       );
 
       if (response?.success) {
@@ -174,7 +175,11 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
 
     try {
       setFormLoading(true);
-      const response = await postData("/vehicleChange", selectedVehicle, token);
+      const response = await postData(
+        "/vehicleChange",
+        selectedVehicle,
+        //  token
+      );
       if (response?.success) {
         onVehicleChange && onVehicleChange();
         handleAsyncError(dispatch, "Vehicle changed successfully", "success");

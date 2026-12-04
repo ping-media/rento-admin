@@ -39,7 +39,7 @@ const ACTION_CONFIG = {
 
 const CustomerForm = ({ handleFormSubmit, loading, isProfile = false }) => {
   const { vehicleMaster } = useSelector((state) => state.vehicles);
-  const { loggedInRole, token } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -115,8 +115,8 @@ const CustomerForm = ({ handleFormSubmit, loading, isProfile = false }) => {
     try {
       const toManager = action === "manager";
       const response = toManager
-        ? await postData("/change-user-role", { _id: id }, token)
-        : await postData("/kyc-unverify", { userId: id }, token);
+        ? await postData("/change-user-role", { _id: id })
+        : await postData("/kyc-unverify", { userId: id });
 
       if (response?.status === 200 || response?.success) {
         handleAsyncError(

@@ -1,11 +1,11 @@
 import Spinner from "../Spinner/Spinner";
 import { getData } from "../../Data";
 import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+// import { useSelector } from "react-redux";
 import { Star } from "@mui/icons-material";
 
 const UserReviewModal = ({ isActive, setIsActive, userId }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [reviews, setReviews] = useState([]);
@@ -20,7 +20,7 @@ const UserReviewModal = ({ isActive, setIsActive, userId }) => {
     try {
       const response = await getData(
         `/users/${userId}/reviews?page=${pageNum}`,
-        token,
+        // token,
       );
       setReviews((prev) =>
         pageNum === 1 ? response.reviews : [...prev, ...response.reviews],

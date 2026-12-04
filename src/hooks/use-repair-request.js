@@ -17,7 +17,7 @@ const initialEdit = {
 
 const useRepairRequest = ({ requestId, onChanged }) => {
   const dispatch = useDispatch();
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const { withStation, bodyScope } = useStationScope();
   const isAdmin = loggedInRole === "admin";
 
@@ -39,7 +39,7 @@ const useRepairRequest = ({ requestId, onChanged }) => {
     try {
       const res = await getData(
         withStation(`/maintenance-request/${requestId}`),
-        token,
+        // token,
       );
       if (res?.status === 200) {
         const d = res.data;
@@ -80,7 +80,11 @@ const useRepairRequest = ({ requestId, onChanged }) => {
   const call = async (url, body, after) => {
     try {
       setSaving(true);
-      const res = await postData(url, { ...body, ...bodyScope }, token);
+      const res = await postData(
+        url,
+        { ...body, ...bodyScope },
+        //  token
+      );
       if (res?.status === 200) {
         handleAsyncError(dispatch, res.message, "success");
         await after?.(res);
@@ -138,7 +142,11 @@ const useRepairRequest = ({ requestId, onChanged }) => {
     }));
     try {
       const fileName = new URL(photo.url).pathname.slice(1);
-      await postData("/delete-image", { fileName }, token);
+      await postData(
+        "/delete-image",
+        { fileName },
+        //  token
+      );
     } catch (e) {
       // already removed from the list, an orphan file in S3 is harmless
     }

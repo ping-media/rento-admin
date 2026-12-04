@@ -25,7 +25,7 @@ const Button = ({ label = "update", disabled = false }) => (
 
 const WebsiteForm = () => {
   const { general, loading } = useSelector((state) => state.general);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const [formLoading, setFormLoading] = useState(false);
 
@@ -39,7 +39,7 @@ const WebsiteForm = () => {
       const response = await postData(
         "/updateGeneralBasic",
         { updates: result },
-        token,
+        // token,
       );
       if (response?.success) {
         dispatch(updateGeneralInfo(result));

@@ -6,7 +6,7 @@ import { postData } from "../../Data";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 
 const StationAttendanceForm = ({ id }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const [attendanceLoading, setAttendanceLoading] = useState(false);
   const dispatch = useDispatch();
@@ -79,7 +79,11 @@ const StationAttendanceForm = ({ id }) => {
 
     setAttendanceLoading(true);
     try {
-      const response = await postData("/createStation", payload, token);
+      const response = await postData(
+        "/createStation",
+        payload,
+        //  token
+      );
       if (response?.status === 200) {
         handleAsyncError(dispatch, "Attendance settings saved", "success");
       } else {

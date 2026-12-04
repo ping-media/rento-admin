@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
 import { getData, postMultipleData } from "../Data";
 import PreLoader from "../components/Skeleton/PreLoader";
@@ -10,11 +10,11 @@ import { tableIcons } from "../Data/Icons";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 import Spinner from "../components/Spinner/Spinner";
 
-const useInvoiceData = (id, token) => {
+const useInvoiceData = (id) => {
   const fetchInvoiceData = useCallback(async () => {
     if (!id) return null;
     try {
-      const response = await getData(`/getAllInvoice?_id=${id}`, token);
+      const response = await getData(`/getAllInvoice?_id=${id}`);
       if (response?.status === 200) {
         // const bookingResponse = await getData(
         //   `/getBooking?bookingId=${response?.data[0]?.bookingId}`,
@@ -29,14 +29,15 @@ const useInvoiceData = (id, token) => {
       console.error(error);
     }
     return null;
-  }, [id, token]);
+    // }, [id, token]);
+  }, [id]);
 
   return fetchInvoiceData;
 };
 
 const InvoiceDetails = () => {
   const { id } = useParams();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [invoiceData, setInvoiceData] = useState(null);
   // const [bookingData, setBookingData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -44,7 +45,7 @@ const InvoiceDetails = () => {
   const dispatch = useDispatch();
 
   // getting invoice data
-  const fetchInvoiceData = useInvoiceData(id, token);
+  const fetchInvoiceData = useInvoiceData(id);
 
   useEffect(() => {
     if (!id) return;
@@ -127,13 +128,13 @@ const InvoiceDetails = () => {
       const response = await postMultipleData(
         "/sendInvoiceByEmail",
         formData,
-        token
+        // token
       );
       if (response?.success === true) {
         return handleAsyncError(
           dispatch,
           "Invoice send successfully.",
-          "success"
+          "success",
         );
       } else {
         return handleAsyncError(dispatch, "unable to send invoice! try again.");
@@ -277,7 +278,7 @@ const InvoiceDetails = () => {
                 <td className="hidden px-3 py-5 text-right text-xs lg:text-sm text-gray-500 sm:table-cell">
                   {parseInt(
                     invoiceData?.bookingPrice?.bookingPrice /
-                      invoiceData?.bookingPrice?.rentAmount
+                      invoiceData?.bookingPrice?.rentAmount,
                   )}{" "}
                   day(s)
                 </td>
@@ -424,7 +425,7 @@ const InvoiceDetails = () => {
                     invoiceData?.bookingPrice?.discountTotalPrice &&
                       invoiceData?.bookingPrice?.discountTotalPrice !== 0
                       ? invoiceData?.bookingPrice?.discountTotalPrice
-                      : invoiceData?.bookingPrice?.totalPrice
+                      : invoiceData?.bookingPrice?.totalPrice,
                   )}
                 </td>
               </tr>

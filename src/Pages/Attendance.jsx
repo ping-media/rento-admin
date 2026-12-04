@@ -35,7 +35,7 @@ const getPosition = () =>
 const Attendance = () => {
   const dispatch = useDispatch();
   const [confirmOut, setConfirmOut] = useState(false);
-  const { token, currentUser } = useSelector((state) => state.user);
+  const { currentUser } = useSelector((state) => state.user);
   const isAdmin = currentUser?.userType === "admin";
   const { attendanceUser } = useListParams();
   // admin picks the person through the URL, a manager only ever sees themselves
@@ -49,12 +49,15 @@ const Attendance = () => {
   const loadToday = useCallback(async () => {
     if (isAdmin || !currentUser?.userType) return;
     try {
-      const res = await getFullData("/attendance/today", token);
+      const res = await getFullData(
+        "/attendance/today",
+        //  token
+      );
       setToday(res?.data || null);
     } catch (error) {
       handleAsyncError(dispatch, error?.message);
     }
-  }, [isAdmin, currentUser?.userType, token, dispatch]);
+  }, [isAdmin, currentUser?.userType, dispatch]);
 
   useEffect(() => {
     loadToday();
@@ -68,7 +71,7 @@ const Attendance = () => {
       const response = await postData(
         type === "checkIn" ? "/attendance/check-in" : "/attendance/check-out",
         { latitude, longitude, accuracy },
-        token,
+        null,
         "post",
       );
       if (response?.status === 200) {

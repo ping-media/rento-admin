@@ -16,7 +16,7 @@ const UpdateBookingPayment = ({ id }) => {
   const { isPaymentUpdateModalActive } = useSelector((state) => state.sideBar);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const { currentUser } = useSelector((state) => state.user);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [formLoading, setFormLoading] = useState(false);
   const [paymentMode, setPaymentMode] = useState("");
   const [paymentRecord, setPaymentRecord] = useState([]);
@@ -149,7 +149,8 @@ const UpdateBookingPayment = ({ id }) => {
       }
       // return console.log(finalData);
 
-      const isUpdate = await cancelBookingById(id, finalData, token, endpoint);
+      // const isUpdate = await cancelBookingById(id, finalData, token, endpoint);
+      const isUpdate = await cancelBookingById(id, finalData, null, endpoint);
       if (isUpdate === true) {
         handleAsyncError(
           dispatch,
@@ -168,7 +169,8 @@ const UpdateBookingPayment = ({ id }) => {
             },
           ],
         };
-        postData("/createTimeline", timeLineData, token);
+        // postData("/createTimeline", timeLineData, token);
+        postData("/createTimeline", timeLineData);
         handleCloseModal();
         // for updating timeline redux data
         dispatch(updateTimeLineData(timeLineData));

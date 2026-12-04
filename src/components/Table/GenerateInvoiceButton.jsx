@@ -1,10 +1,10 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { handleGenerateInvoice } from "../../Data/Function";
 import Spinner from "../Spinner/Spinner";
 import { handleInvoiceCreated } from "../../Redux/VehicleSlice/VehicleSlice";
 
 const GenerateInvoiceButton = ({ item, loadingStates, setLoadingStates }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
   return (
@@ -15,10 +15,10 @@ const GenerateInvoiceButton = ({ item, loadingStates, setLoadingStates }) => {
         handleGenerateInvoice(
           dispatch,
           item?._id,
-          token,
+          null,
           setLoadingStates,
           item,
-          handleInvoiceCreated
+          handleInvoiceCreated,
         )
       }
       disabled={item?.bookingPrice?.isInvoiceCreated || loadingStates[item._id]}

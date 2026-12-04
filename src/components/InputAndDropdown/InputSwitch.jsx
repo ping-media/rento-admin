@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { postData } from "../../Data";
 import {
   addOrRemoveTempData,
@@ -11,7 +11,7 @@ import Spinner from "../../components/Spinner/Spinner";
 import { toggleStationAndVehicleModal } from "../../Redux/SideBarSlice/SideBarSlice";
 
 const InputSwitch = ({ value, id, addonId }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -54,7 +54,11 @@ const InputSwitch = ({ value, id, addonId }) => {
             ? { _id: id, status: newStatus }
             : { _id: id, vehicleStatus: newStatus };
 
-      const response = await postData(endpoint, data, token);
+      const response = await postData(
+        endpoint,
+        data,
+        //  token
+      );
 
       if (response?.status !== 200) {
         setLoading(false);

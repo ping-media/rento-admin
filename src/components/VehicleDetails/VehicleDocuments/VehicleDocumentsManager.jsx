@@ -46,7 +46,7 @@ const VehicleDocumentsManager = ({ vehicleTableId }) => {
     deleteDocument,
     fetchDocumentUrl,
   } = useVehicleDocuments(vehicleTableId);
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const isAdmin = loggedInRole === "admin";
   const { settings, loading: settingsLoading } =
     useVehicleDocumentSettings(isAdmin);
@@ -197,7 +197,7 @@ const VehicleDocumentsManager = ({ vehicleTableId }) => {
               {preview.isPdf ? (
                 <PdfViewer
                   url={preview.url}
-                  token={token}
+                  token={null}
                   onReady={() => setPreviewReady(true)}
                 />
               ) : (

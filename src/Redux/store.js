@@ -16,13 +16,36 @@ import GeneralReducer from "./GeneralSlice/GeneralSlice";
 import MaintenanceReducer from "./MaintenanceSlice/MaintenanceSlice";
 import { encryptedAdminTransform } from "../utils/index";
 
+// const userPersistConfig = {
+//   key: "user",
+//   version: "1",
+//   storage,
+//   whitelist: ["token", "user", "currentUser", "loggedInRole", "userStation"],
+//   blacklist: ["loading", "error"],
+//   transforms: [encryptedAdminTransform],
+// };
 const userPersistConfig = {
   key: "user",
-  version: "1",
+  version: 2,
   storage,
-  whitelist: ["token", "user", "currentUser", "loggedInRole", "userStation"],
+  whitelist: [
+    "isAuthenticated",
+    "user",
+    "currentUser",
+    "loggedInRole",
+    "userStation",
+  ],
   blacklist: ["loading", "error"],
   transforms: [encryptedAdminTransform],
+  // v1 stored the JWT in this slice. Drop it and force one fresh login,
+  // after which the session lives in the httpOnly cookie.
+  migrate: (state) => {
+    if (state && "token" in state) {
+      const { token, ...rest } = state;
+      return Promise.resolve({ ...rest, isAuthenticated: false });
+    }
+    return Promise.resolve(state);
+  },
 };
 
 const paginationPersistConfig = {
@@ -35,7 +58,7 @@ const paginationPersistConfig = {
 const persistedUserReducer = persistReducer(userPersistConfig, userReducer);
 const persistedPaginationReducer = persistReducer(
   paginationPersistConfig,
-  PaginationReducer
+  PaginationReducer,
 );
 
 const store = configureStore({

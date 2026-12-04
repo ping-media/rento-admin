@@ -8,7 +8,7 @@ import {
 } from "../Redux/VehicleSlice/VehicleSlice";
 
 export const useUserSearch = ({
-  token,
+  // token,
   isManagerSearch = false,
   skipRouteFilter = false,
   checkAssignment = false,
@@ -59,7 +59,7 @@ export const useUserSearch = ({
 
       const data = await fetchUserDataBasedOnQuery(
         `${basePath}?${params.toString()}`,
-        token,
+        // token,
       );
       dispatch(addTempVehicleData(data));
     }, 300);

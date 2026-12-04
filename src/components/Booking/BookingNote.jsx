@@ -14,7 +14,7 @@ const formatDateTimeIN = (timestring) =>
   );
 
 const BookingNote = () => {
-  const { currentUser, token } = useSelector((state) => state.user);
+  const { currentUser } = useSelector((state) => state.user);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const [Note, setNote] = useState("");
   const [loading, setLoading] = useState(false);
@@ -43,7 +43,7 @@ const BookingNote = () => {
       const response = await postData(
         `/createBooking?_id=${vehicleMaster[0]?._id}`,
         data,
-        token,
+        // token,
       );
       const pushDataInRedux = {
         key: `${currentUser?.firstName} (${currentUser?.userType})`,

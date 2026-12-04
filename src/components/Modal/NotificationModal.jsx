@@ -4,7 +4,7 @@ import { postData } from "../../Data/index";
 import { useSelector } from "react-redux";
 
 const NotificationModal = ({ isActive, setIsActive }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [selectedUsers, setSelectedUsers] = useState([]);
@@ -24,7 +24,7 @@ const NotificationModal = ({ isActive, setIsActive }) => {
       const response = await postData(
         "/notifications/send",
         { userIds, title, message },
-        token,
+        // token,
       );
       setResult(response?.data);
     } catch {
@@ -73,7 +73,7 @@ const NotificationModal = ({ isActive, setIsActive }) => {
         <form onSubmit={handleSubmit} className="p-4 flex flex-col gap-4">
           {/* User search */}
           <UserSearchInput
-            token={token}
+            token={null}
             inputValue={inputValue}
             setInputValue={setInputValue}
             selectedUsers={selectedUsers}

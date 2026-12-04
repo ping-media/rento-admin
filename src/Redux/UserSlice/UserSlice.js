@@ -4,7 +4,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const UserSlice = createSlice({
   name: "user",
   initialState: {
-    token: null,
+    // token: null,
+    isAuthenticated: false, // UI hint only, the real session is the httpOnly cookie
     // refreshToken: null,
     user: null,
     loggedInRole: "",
@@ -26,10 +27,14 @@ const UserSlice = createSlice({
     handleVerifyLoading: (state, action) => {
       state.verifyLoading = action.payload;
     },
-    handleSetToken: (state, action) => {
-      const { token } = action.payload;
-      state.token = token;
-      // state.refreshToken = refreshToken;
+    // handleSetToken: (state, action) => {
+    //   const { token } = action.payload;
+    //   state.token = token;
+    //   // state.refreshToken = refreshToken;
+    //   state.loading = false;
+    // },
+    handleSetAuthenticated: (state, action) => {
+      state.isAuthenticated = action.payload;
       state.loading = false;
     },
     SetLoggedInRole: (state, action) => {
@@ -71,7 +76,8 @@ const UserSlice = createSlice({
       state.loading = false;
     },
     handleSignOut: (state) => {
-      state.token = null;
+      // state.token = null;
+      state.isAuthenticated = false;
       state.user = null;
       state.currentUser = null;
       state.loggedInRole = "";
@@ -85,7 +91,8 @@ const UserSlice = createSlice({
 export const {
   handleLoadingUserData,
   SetLoggedInRole,
-  handleSetToken,
+  // handleSetToken,
+  handleSetAuthenticated,
   handleSignIn,
   handleCurrentUser,
   addCurrentUser,

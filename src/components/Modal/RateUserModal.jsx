@@ -9,7 +9,7 @@ import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 const STARS = new Set([1, 2, 3, 4, 5]);
 
 const RateUserModal = ({ isActive, setIsActive, userId, bookingId }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [stars, setStars] = useState(0);
   const [hovered, setHovered] = useState(0);
   const [comment, setComment] = useState("");
@@ -39,7 +39,7 @@ const RateUserModal = ({ isActive, setIsActive, userId, bookingId }) => {
       await postData(
         `/users/${userId}/rate`,
         { bookingId, stars, comment: comment.trim() },
-        token,
+        // token,
       );
       setIsActive(false);
       //updating the redux state

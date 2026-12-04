@@ -20,7 +20,7 @@ const Button = ({ label = "update", disabled = false }) => (
 const SlidesModal = () => {
   const dispatch = useDispatch();
   const { isSlidesModalActive } = useSelector((state) => state.sideBar);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [imagesUrl, setImageUrl] = useState("");
   const [image, setImage] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -32,7 +32,7 @@ const SlidesModal = () => {
       const response = await postMultipleData(
         "/addSlides",
         { action: "add", image: image },
-        token
+        // token
       );
       if (response?.success) {
         dispatch(addGeneralSlides(response?.data));

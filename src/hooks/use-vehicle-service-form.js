@@ -19,7 +19,7 @@ const useVehicleServiceForm = ({
 }) => {
   const dispatch = useDispatch();
   const { maintenanceLoading } = useSelector((state) => state.vehicles);
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const { isVehicleForServiceActive } = useSelector((state) => state.sideBar);
   const isAdmin = loggedInRole === "admin";
 
@@ -94,7 +94,10 @@ const useVehicleServiceForm = ({
         blockStartDateTime,
         blockEndDateTime,
       });
-      const response = await getData(`/vehicles/available?${query}`, token);
+      const response = await getData(
+        `/vehicles/available?${query}`,
+        //  token
+      );
       if (response?.status === 200) {
         setAvailableVehicles(response?.data || []);
         setSelectedVehicleIds([]);
@@ -176,7 +179,11 @@ const useVehicleServiceForm = ({
 
     try {
       dispatch(handleMaintenanceLoading(true));
-      const response = await postData(`/maintenanceVehicle`, data, token);
+      const response = await postData(
+        `/maintenanceVehicle`,
+        data,
+        //  token
+      );
       if (response?.status === 200) {
         setMaintenanceVehicleId && setMaintenanceVehicleId([]);
         dispatch(toggleVehicleServiceModal());

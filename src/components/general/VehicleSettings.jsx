@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { postData } from "../../Data/index";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 import Tooltip from "../../components/Tooltip/Tooltip";
@@ -18,7 +18,7 @@ const vehicleCountMessage = (
 
 const VehicleSettings = ({ showVehicleCount }) => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
 
   const handleToggle = async () => {
@@ -28,7 +28,7 @@ const VehicleSettings = ({ showVehicleCount }) => {
       const response = await postData(
         "/general/settings",
         { showVehicleCount: !showVehicleCount },
-        token,
+        // token,
       );
       if (response?.success) {
         dispatch(updateShowVehicleCount(response.data.showVehicleCount));

@@ -9,7 +9,7 @@ import ImageUploadAndPreview from "../../components/ImageComponent/ImageUploadAn
 const Identity = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [formLoading, setFormLoading] = useState(false);
   const [imagesUrl, setImageUrl] = useState({
     aadhaarFrontImage: "",
@@ -68,7 +68,7 @@ const Identity = () => {
       const response = await postMultipleData(
         "/uploadDocument",
         finalFormData,
-        token,
+        // token,
       );
 
       if (response?.status == 200) {

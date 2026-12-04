@@ -1,5 +1,5 @@
 import axios from "axios";
-// import { useNavigate } from "react-router-dom";
+axios.defaults.withCredentials = true; // browser stores and sends the auth cookie
 
 let unauthorizedHandler = null;
 let sessionExpiredHandled = false;
@@ -74,12 +74,12 @@ const getFullData = async (url, token, retries = 5, delay = 500) => {
     Accept: "application/json",
   };
 
-  if (!token) {
-    return "Error fetching Data. No token provided.";
-  }
+  // if (!token) {
+  //   return "Error fetching Data. No token provided.";
+  // }
 
-  headers["Authorization"] = `Bearer ${token}`;
-  headers["token"] = `${token}`;
+  // headers["Authorization"] = `Bearer ${token}`;
+  // headers["token"] = `${token}`;
 
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {

@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 
 const usePolicy = (type) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(false);
@@ -25,7 +25,10 @@ const usePolicy = (type) => {
     try {
       setFetching(true);
       setError(null);
-      const response = await getData(`/all-policy/${type}`, token);
+      const response = await getData(
+        `/all-policy/${type}`,
+        //  token
+      );
       setContent(response?.content ?? "");
     } catch (err) {
       if (err.response?.status === 404) {
@@ -47,7 +50,11 @@ const usePolicy = (type) => {
     try {
       setLoading(true);
       setError(null);
-      await postData(`/all-policy`, { type, content }, token);
+      await postData(
+        `/all-policy`,
+        { type, content },
+        //  token
+      );
       handleAsyncError(dispatch, "policy update successfully.", "success");
     } catch (err) {
       setError(err.response?.data?.message ?? "Failed to update policy");

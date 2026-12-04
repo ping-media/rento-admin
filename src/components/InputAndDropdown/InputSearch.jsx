@@ -17,7 +17,7 @@ const InputSearch = ({
   disabled = false,
   require = false,
   name,
-  token,
+  // token,
   setValueChanger,
   onAddCustomer,
   selectedUser, // optional: a user object to fill in from outside
@@ -52,7 +52,7 @@ const InputSearch = ({
       if (value) {
         const data = await fetchUserDataBasedOnQuery(
           `/admin/getAllUsers?search=${encodeURIComponent(value)}`,
-          token,
+          // token,
         );
         dispatch(addTempVehicleData(data));
       }
@@ -81,7 +81,7 @@ const InputSearch = ({
         setUserLoading(true);
         const response = await getData(
           `/admin/getAllUsers?_id=${value}`,
-          token,
+          // token,
         );
         if (response.status == 200) {
           const data = response?.data;

@@ -19,7 +19,7 @@ const VehicleForm = ({ handleFormSubmit, loading }) => {
   const [stationData, setStationData] = useState(null);
   const [formLoading, setFormLoading] = useState(false);
   const [isLocationSelected, setIsLocationSelected] = useState("");
-  const { token, userStation } = useSelector((state) => state.user);
+  const { userStation } = useSelector((state) => state.user);
   const { id } = useParams();
 
   // for setting locationid if it is present
@@ -39,8 +39,14 @@ const VehicleForm = ({ handleFormSubmit, loading }) => {
         vehicleMaster,
         isLocationSelected,
         setStationData,
-        token,
+        null,
       );
+      // fetchStationBasedOnLocation(
+      //   vehicleMaster,
+      //   isLocationSelected,
+      //   setStationData,
+      //   token,
+      // );
     }
   }, [isLocationSelected, vehicleMaster]);
 
@@ -52,12 +58,18 @@ const VehicleForm = ({ handleFormSubmit, loading }) => {
         // Fetch all data in parallel
         const [planResponse, vehicleMasterResponse, locationResponse] =
           await Promise.all([
-            getData(endPointBasedOnKey[planUrl], token),
+            getData(
+              endPointBasedOnKey[planUrl],
+              //  token
+            ),
             getData(
               `${endPointBasedOnKey[vehicleMasterUrl]}?fetchAll=true`,
-              token,
+              // token,
             ),
-            getData(`${endPointBasedOnKey[locationUrl]}?fetchAll=true`, token),
+            getData(
+              `${endPointBasedOnKey[locationUrl]}?fetchAll=true`,
+              //  token
+            ),
           ]);
 
         // Set the collected data if all responses are successful
@@ -74,7 +86,8 @@ const VehicleForm = ({ handleFormSubmit, loading }) => {
         setFormLoading(false);
       }
     },
-    [token],
+    // [token],
+    [],
   );
 
   useEffect(() => {

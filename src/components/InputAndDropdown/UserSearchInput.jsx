@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import {
   addTempVehicleData,
   removeTempVehicleData,
@@ -35,7 +35,7 @@ const UserSearchInput = ({
     timeoutRef.current = setTimeout(async () => {
       const data = await fetchUserDataBasedOnQuery(
         `/admin/getAllUsers?search=${val}`,
-        token,
+        null,
       );
       dispatch(addTempVehicleData(data));
     }, 300);

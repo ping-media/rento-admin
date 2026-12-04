@@ -36,7 +36,7 @@ const MaintenanceTable = ({ isMaintenanceAdd }) => {
   const { withStation } = useStationScope();
   const [isActive, setIsActive] = useState(false);
   const [viewData, setViewData] = useState(null);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [modifyingVehicleId, setModifyingVehicleId] = useState(null);
   const [confirmModal, setConfirmModal] = useState({ open: false, id: null });
   const showRecordsOptions = [25, 50, 100, 200, 500];
@@ -54,7 +54,7 @@ const MaintenanceTable = ({ isMaintenanceAdd }) => {
         withStation(
           `/maintenance-request/list?vehicleTableId=${vehicleMaster[0]?._id}&limit=100`,
         ),
-        token,
+        // token,
       );
       const map = {};
       if (res?.status === 200) {
@@ -73,7 +73,7 @@ const MaintenanceTable = ({ isMaintenanceAdd }) => {
     dispatch(startMaintenanceLoading());
     const response = await getData(
       `/maintenanceVehicle?vehicleTableId=${vehicleMaster[0]?._id}&page=${currentPage}&limit=${limit}`,
-      token,
+      // token,
     );
     if (response?.status === 200) {
       dispatch(addMaintenanceData(response));
@@ -241,7 +241,11 @@ const MaintenanceTable = ({ isMaintenanceAdd }) => {
 
     try {
       setModifyingVehicleId(id);
-      const response = await postData("/maintenanceVehicle", data, token);
+      const response = await postData(
+        "/maintenanceVehicle",
+        data,
+        //  token
+      );
       if (response.success === true) {
         handleAsyncError(dispatch, response?.message, "success");
         await fetchMaintenanceData();

@@ -28,9 +28,7 @@ const VehicleMaster = () => {
     stationId,
     setStationId,
   } = useListParams();
-  const { loggedInRole, userStation, token } = useSelector(
-    (state) => state.user,
-  );
+  const { loggedInRole, userStation } = useSelector((state) => state.user);
   const location = useLocation();
   const dispatch = useDispatch();
 
@@ -88,7 +86,7 @@ const VehicleMaster = () => {
     if (!tempLoading?.loading && deletevehicleId === "") {
       fetchVehicleMasterWithPagination(
         dispatch,
-        token,
+        null,
         endpoint,
         searchTerm,
         page,
@@ -104,7 +102,7 @@ const VehicleMaster = () => {
     tempLoading?.loading,
     deletevehicleId,
     dispatch,
-    token,
+    // token,
     endpoint,
     searchTerm,
     page,

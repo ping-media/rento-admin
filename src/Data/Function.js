@@ -15,7 +15,8 @@ import {
 import {
   // addCurrentUser,
   handleLoadingUserData,
-  handleSetToken,
+  // handleSetToken,
+  handleSetAuthenticated,
   handleSignIn,
   handleSignOut,
   SetLoggedInRole,
@@ -57,8 +58,8 @@ const handleOtpLogin = async (event, dispatch, navigate, setLoading) => {
         );
         // decrypting the user data and setting data
         dispatch(handleNavigateLoad(true));
-        dispatch(handleSetToken({ token: response?.token }));
-        // dispatch(handleSetToken({ token: response?.accessToken }));
+        // dispatch(handleSetToken({ token: response?.token }));
+        dispatch(handleSetAuthenticated(true));
 
         dispatch(handleSignIn(response?.data));
 
@@ -447,9 +448,9 @@ const handleUpdateAdminProfile = async (
     } else {
       dispatch(updateCurrentUser(result));
       dispatch(handleSignIn(response?.data));
-      if (response?.token) {
-        dispatch(handleSetToken({ token: response?.token }));
-      }
+      // if (response?.token) {
+      //   dispatch(handleSetToken({ token: response?.token }));
+      // }
       handleAsyncError(dispatch, response?.message, "success");
       navigate(removeAfterSecondSlash(location?.pathname));
     }
@@ -563,18 +564,20 @@ const validateUser = debounce(
     navigate,
   ) => {
     try {
-      if (!token) return;
+      // if (!token) return;
+      if (!store.getState().user.isAuthenticated) return;
       setPreLoaderLoading && dispatch(setPreLoaderLoading(true));
       const state = store.getState();
       const loggedInRole = state?.user?.loggedInRole;
 
       for (let attempt = 1; attempt <= retries; attempt++) {
         try {
-          const response = await postData(
-            `/validedToken`,
-            { token: token, dataFlag: false },
-            token,
-          );
+          // const response = await postData(
+          //   `/validedToken`,
+          //   { token: token, dataFlag: false },
+          //   token,
+          // );
+          const response = await postData(`/validedToken`, { dataFlag: false });
           const isUserValid = response?.isUserValid;
 
           if (isUserValid === true) {
@@ -614,6 +617,7 @@ const validateUser = debounce(
 );
 
 const handleLogoutUser = (dispatch) => {
+  postData("/admin/logout", {}); // clears the httpOnly cookie, no await needed
   dispatch(handleSignOut());
   dispatch(toggleClearModals());
 };

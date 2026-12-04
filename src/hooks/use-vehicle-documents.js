@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
   getData,
   patchData,
@@ -15,7 +15,7 @@ const getMessage = (res, fallback = "Something went wrong") =>
 
 const useVehicleDocuments = (vehicleTableId) => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const [docs, setDocs] = useState([]);
   const [loading, setLoading] = useState(!!vehicleTableId);
@@ -27,7 +27,7 @@ const useVehicleDocuments = (vehicleTableId) => {
     try {
       const res = await getData(
         `/vehicle-documents/vehicle/${vehicleTableId}`,
-        token,
+        // token,
       );
       if (res?.success) {
         setDocs(res.data || []);
@@ -39,7 +39,7 @@ const useVehicleDocuments = (vehicleTableId) => {
     } finally {
       setLoading(false);
     }
-  }, [vehicleTableId, token]);
+  }, [vehicleTableId]);
 
   useEffect(() => {
     loadDocs();
@@ -96,7 +96,7 @@ const useVehicleDocuments = (vehicleTableId) => {
       const res = await postMultipleData(
         `/vehicle-documents/${vehicleTableId}`,
         formData,
-        token,
+        // token,
       );
 
       if (res?.success) {
@@ -124,7 +124,7 @@ const useVehicleDocuments = (vehicleTableId) => {
       const res = await patchData(
         `/vehicle-documents/${documentId}`,
         changes,
-        token,
+        // token,
       );
       if (res?.success) {
         setDocs((prev) =>
@@ -145,7 +145,10 @@ const useVehicleDocuments = (vehicleTableId) => {
   const deleteDocument = async (documentId) => {
     try {
       setBusyId(documentId);
-      const res = await deleteData(`/vehicle-documents/${documentId}`, token);
+      const res = await deleteData(
+        `/vehicle-documents/${documentId}`,
+        //  token
+      );
       if (res?.success) {
         handleAsyncError(dispatch, res.message, "success");
         setDocs((prev) => prev.filter((d) => d._id !== documentId));
@@ -167,7 +170,10 @@ const useVehicleDocuments = (vehicleTableId) => {
   const fetchDocumentUrl = async (documentId) => {
     try {
       setBusyId(documentId);
-      const res = await getData(`/vehicle-documents/${documentId}/link`, token);
+      const res = await getData(
+        `/vehicle-documents/${documentId}/link`,
+        //  token
+      );
       if (res?.success && res.data?.url) return res.data.url;
       handleAsyncError(dispatch, getMessage(res, "Unable to open document"));
       return "";

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import Spinner from "../Spinner/Spinner";
 import { postData } from "../../Data";
 import { tableIcons } from "../../Data/Icons";
@@ -8,7 +8,7 @@ import { validatePassword } from "../../utils/Helper/password";
 import PasswordRulesChecklist from "../InputAndDropdown/PasswordRulesChecklist";
 
 const ChangePasswordModal = ({ isActive, setIsActive }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -54,7 +54,7 @@ const ChangePasswordModal = ({ isActive, setIsActive }) => {
       const res = await postData(
         `/change-password`,
         { currentPassword, newPassword },
-        token,
+        // token,
       );
 
       // your backend returns the status inside the body, so check it too

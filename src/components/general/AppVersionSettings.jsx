@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { postData } from "../../Data/index";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 import { Switch } from "../../components/InputAndDropdown/InputSwitch";
@@ -39,7 +39,7 @@ export default AppVersionSettings;
 
 const PlatformCard = ({ platform, label, info }) => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const savedVersion = info?.latestVersion || "";
   const savedForce = !!info?.forceUpdate;
@@ -84,7 +84,7 @@ const PlatformCard = ({ platform, label, info }) => {
           ...(versionChanged ? { latestVersion: version } : {}),
           ...(forceChanged ? { forceUpdate: force } : {}),
         },
-        token,
+        // token,
       );
       if (response?.success) {
         dispatch(updateAppInfo(response.data.appInfo));

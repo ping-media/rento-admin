@@ -10,7 +10,7 @@ import { postData } from "../../Data";
 
 const ManagerStationForm = () => {
   const { vehicleMaster, loading } = useSelector((state) => state.vehicles);
-  const { token, currentUser } = useSelector((state) => state.user);
+  const { currentUser } = useSelector((state) => state.user);
   const [formLoading, setFormLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -49,7 +49,11 @@ const ManagerStationForm = () => {
 
     setFormLoading(true);
     try {
-      const res = await postData("/manager-station", formData, token);
+      const res = await postData(
+        "/manager-station",
+        formData,
+        // token
+      );
       if (res?.success) {
         handleAsyncError(dispatch, res?.message, "success");
       } else {

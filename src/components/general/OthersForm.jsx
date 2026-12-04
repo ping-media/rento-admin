@@ -25,7 +25,7 @@ const Button = ({ label = "update", fn }) => (
 
 const OthersForm = () => {
   const { general, loading } = useSelector((state) => state.general);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [rowId, setRowId] = useState("");
   const dispatch = useDispatch();
 
@@ -35,7 +35,7 @@ const OthersForm = () => {
       const response = await postData(
         "/updateGeneralTestimonial",
         { action: "delete", data: { _id: id } },
-        token
+        // token
       );
       if (response?.success) {
         dispatch(removeGeneralTestimonial(id));

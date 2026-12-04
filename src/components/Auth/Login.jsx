@@ -18,9 +18,12 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { message, type } = useSelector((state) => state.error);
-  const { token, loggedInRole, verifyLoading } = useSelector(
+  const { isAuthenticated, loggedInRole, verifyLoading } = useSelector(
     (state) => state.user,
   );
+  // const { token, loggedInRole, verifyLoading } = useSelector(
+  //   (state) => state.user,
+  // );
   const [isPasswordTextActive, setIsPasswordTextActive] = useState(false);
   const passwordRef = useRef(null);
 
@@ -39,7 +42,7 @@ const Login = () => {
     return <PreLoader />;
   }
 
-  return token !== null ? (
+  return isAuthenticated ? (
     <Navigate
       to={loggedInRole === "manager" ? "/all-bookings" : "/dashboard"}
     />

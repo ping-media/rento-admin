@@ -12,7 +12,7 @@ import { fetchStationBasedOnLocation } from "../../../Data/Function";
 // import { isDuration24Hours } from "../../../utils/index";
 
 export const BookingForm = () => {
-  const { loggedInRole, token } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
 
   const [stationId, setStationId] = useState("");
   const [loading, setLoading] = useState(null);
@@ -27,7 +27,7 @@ export const BookingForm = () => {
         vehicleMaster,
         isLocationSelected,
         setStationData,
-        token,
+        null,
         setLoading,
       );
     }
@@ -37,7 +37,7 @@ export const BookingForm = () => {
   const fetchCollectedData = async (locationUrl) => {
     const locationResponse = await getData(
       endPointBasedOnKey[locationUrl],
-      token,
+      // token,
     );
 
     if (locationResponse) {

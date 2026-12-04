@@ -32,7 +32,7 @@ const UserStatusSwitches = ({
   const dispatch = useDispatch();
   const { id } = useParams();
   const { vehicleMaster } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loadingField, setLoadingField] = useState(null);
 
   const userData =
@@ -54,7 +54,7 @@ const UserStatusSwitches = ({
       const response = await postData(
         `/change-user-profile`,
         { _id: id, [field]: newValue },
-        token,
+        // token,
       );
 
       if (response?.status !== 200) {

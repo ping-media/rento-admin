@@ -6,7 +6,7 @@ import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 import { updateTimeLineNoteData } from "../../Redux/VehicleSlice/VehicleSlice";
 
 const BookingTimelineNoteModal = ({ open, setOpen, _id, index = null }) => {
-  const { currentUser, token } = useSelector((state) => state.user);
+  const { currentUser } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const [Note, setNote] = useState("");
   const dispatch = useDispatch();
@@ -40,7 +40,8 @@ const BookingTimelineNoteModal = ({ open, setOpen, _id, index = null }) => {
     };
     try {
       setLoading(true);
-      const response = await postData(`/add-timeline-note`, data, token);
+      // const response = await postData(`/add-timeline-note`, data, token);
+      const response = await postData(`/add-timeline-note`, data);
 
       if (!response.success) {
         return handleAsyncError(dispatch, "unable to add note");

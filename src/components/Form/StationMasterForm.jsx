@@ -31,7 +31,7 @@ const toNumberOrEmpty = (v) =>
 
 const StationMasterForm = ({ handleFormSubmit, loading }) => {
   const { id } = useParams();
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const [zipCodeValue, setZipcodeValue] = useState(null);
   // station open and close time
@@ -98,7 +98,7 @@ const StationMasterForm = ({ handleFormSubmit, loading }) => {
               item={"User"}
               placeholder={"Select Station Master"}
               name={"userId"}
-              token={token}
+              // token={token}
               value={id ? vehicleMaster?.[0]?.userId?.[0]?._id : ""}
               isAdmin={loggedInRole === "admin" ? false : true}
               skipRouteFilter={true}
@@ -116,7 +116,7 @@ const StationMasterForm = ({ handleFormSubmit, loading }) => {
               item={"User"}
               placeholder={"Select Fleet"}
               name={"fleetIds"}
-              token={token}
+              // token={token}
               value={id ? vehicleMaster?.[0]?.fleetIds?.map((u) => u._id) : []}
               isAdmin={loggedInRole === "admin" ? false : true}
               skipRouteFilter={true}

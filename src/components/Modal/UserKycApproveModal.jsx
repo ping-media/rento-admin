@@ -17,7 +17,7 @@ const UserKycApproveModal = () => {
   );
   const { id } = useParams();
   const location = useLocation();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [userDocument, setUserDocument] = useState([]);
   const [formError, setFormError] = useState({
     aadharNumber: "",
@@ -40,7 +40,11 @@ const UserKycApproveModal = () => {
 
     try {
       setLoading(true);
-      const response = await postData("/kycApproval", formData, token);
+      const response = await postData(
+        "/kycApproval",
+        formData,
+        //  token
+      );
       if (response?.status === 200) {
         const updateUserFlag = { kycApproved: "yes" };
         // updating the state
@@ -69,7 +73,10 @@ const UserKycApproveModal = () => {
       if (location.pathname.includes("/all-bookings/details/")) {
         docId = id.split("_")[0];
       }
-      const response = await getData(`/getDocument?userId=${docId}`, token);
+      const response = await getData(
+        `/getDocument?userId=${docId}`,
+        //  token
+      );
       if (response?.status !== 200) {
         return handleAsyncError(dispatch, response?.message);
       }

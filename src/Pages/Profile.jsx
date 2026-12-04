@@ -14,9 +14,7 @@ const ChangePasswordModal = lazy(
 );
 
 const Profile = () => {
-  const { currentUser, token, loggedInRole } = useSelector(
-    (state) => state.user,
-  );
+  const { currentUser, loggedInRole } = useSelector((state) => state.user);
   const { loading } = useSelector((state) => state.vehicles);
   const [isOpen, setIsOpen] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
@@ -27,7 +25,7 @@ const Profile = () => {
     fetchVehicleMasterById(
       dispatch,
       currentUser?._id,
-      token,
+      null,
       `/admin/getAllUsers`,
     );
   }, []);
@@ -86,7 +84,7 @@ const Profile = () => {
                     setFormLoading,
                     currentUser?._id,
                     currentUser?.userType,
-                    token,
+                    null,
                     navigate,
                   )
                 }

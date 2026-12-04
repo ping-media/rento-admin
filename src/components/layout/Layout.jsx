@@ -40,7 +40,10 @@ const Layout = () => {
   const { theme } = useSelector((state) => state.theme);
   const { is_open } = useSelector((state) => state.sideBar);
   const [validateLoading, setValidateLoading] = useState(false);
-  const { currentUser, token, user, loading } = useSelector(
+  // const { currentUser, token, user, loading } = useSelector(
+  //   (state) => state.user,
+  // );
+  const { currentUser, isAuthenticated, user, loading } = useSelector(
     (state) => state.user,
   );
   const navigate = useNavigate();
@@ -49,7 +52,8 @@ const Layout = () => {
   const getGeneralSettings = useCallback(async () => {
     try {
       dispatch(startLoading());
-      const response = await getData("/general", token);
+      // const response = await getData("/general", token);
+      const response = await getData("/general");
       if (response.success === true) {
         dispatch(addGeneral(response.data));
       } else if (response.success === false) {
@@ -61,7 +65,8 @@ const Layout = () => {
     } finally {
       dispatch(stopLoading());
     }
-  }, [dispatch, token]);
+    // }, [dispatch, token]);
+  }, [dispatch, isAuthenticated]);
 
   // any API call that gets a 401 (expired token) ends up here
   useEffect(() => {
@@ -82,7 +87,8 @@ const Layout = () => {
 
   // if user is not found or inactive then logout for first time
   useEffect(() => {
-    if (!token || currentUser?.userType === "customer") {
+    // if (!token || currentUser?.userType === "customer") {
+    if (!isAuthenticated || currentUser?.userType === "customer") {
       dispatch(handleSignOut());
       return;
     }
@@ -91,18 +97,27 @@ const Layout = () => {
       try {
         setValidateLoading(true);
         await validateUser(
-          token,
+          null,
           handleLogoutUser,
           dispatch,
           handleVerifyLoading,
           undefined,
           navigate,
         );
+        // await validateUser(
+        //   token,
+        //   handleLogoutUser,
+        //   dispatch,
+        //   handleVerifyLoading,
+        //   undefined,
+        //   navigate,
+        // );
       } finally {
         setValidateLoading(false);
       }
     })();
-  }, [token, currentUser?.userType, dispatch]);
+    // }, [token, currentUser?.userType, dispatch]);
+  }, [isAuthenticated, currentUser?.userType, dispatch]);
 
   //need to reset some value when ever user change page
   useEffect(() => {
@@ -129,7 +144,8 @@ const Layout = () => {
   }
 
   return !validateLoading && !loading ? (
-    token !== null ? (
+    // token !== null ? (
+    isAuthenticated ? (
       <div className="relative">
         {/* for showing error  */}
         {message && <Alert error={message} errorType={type} />}

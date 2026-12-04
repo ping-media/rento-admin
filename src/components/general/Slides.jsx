@@ -9,7 +9,7 @@ import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 const Slides = () => {
   const { general, loading } = useSelector((state) => state.general);
   const [rowId, setRowId] = useState("");
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const deleteBanner = async (id) => {
@@ -18,7 +18,7 @@ const Slides = () => {
       const response = await postData(
         "/addSlides",
         { action: "delete", _id: id },
-        token
+        // token
       );
       if (response?.success) {
         dispatch(removeGeneralSlides(id));

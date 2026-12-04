@@ -13,7 +13,7 @@ import {
 
 const GeneralAddOn = () => {
   const { vehicleMaster, loading } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [addOnModal, setAddOnModal] = useState(false);
   const [addOnId, setAddOnId] = useState("");
   const [formLoading, setFormLoading] = useState(false);
@@ -57,7 +57,11 @@ const GeneralAddOn = () => {
 
     try {
       setFormLoading(true);
-      const response = await postData("/create-station-addon", formData, token);
+      const response = await postData(
+        "/create-station-addon",
+        formData,
+        //  token
+      );
       if (response.success) {
         dispatch(updateStationAddon(response?.data));
         setAddOnModal(!addOnModal);
@@ -85,7 +89,7 @@ const GeneralAddOn = () => {
       const response = await postData(
         "/create-station-addon",
         { _id: id, action: "delete" },
-        token
+        // token,
       );
       if (response.status === 200) {
         dispatch(removeStationAddOn(id));

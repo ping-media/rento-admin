@@ -17,7 +17,7 @@ import CreateCustomerForm from "../User Components/CreateCustomerForm";
 const BookingStepOne = ({
   data,
   vehicleMaster,
-  token,
+  // token,
   onNext,
   setFormData,
 }) => {
@@ -87,9 +87,16 @@ const BookingStepOne = ({
         vehicleMaster,
         isLocationSelected,
         setStationData,
-        token,
+        null,
         setLoading,
       );
+      // fetchStationBasedOnLocation(
+      //   vehicleMaster,
+      //   isLocationSelected,
+      //   setStationData,
+      //   token,
+      //   setLoading,
+      // );
     }
   }, [isLocationSelected]);
 
@@ -167,7 +174,7 @@ const BookingStepOne = ({
   const fetchCollectedData = async (locationUrl) => {
     const locationResponse = await getData(
       endPointBasedOnKey[locationUrl],
-      token,
+      // token,
     );
 
     if (locationResponse) {
@@ -195,7 +202,7 @@ const BookingStepOne = ({
         <InputSearch
           item={"User"}
           name={"userId"}
-          token={token}
+          // token={token}
           require={true}
           setValueChanger={setUserId}
           onAddCustomer={() => setAddUserOpen(true)}

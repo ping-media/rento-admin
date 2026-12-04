@@ -47,7 +47,7 @@ const EXPORT_CONFIG = {
 
 const ExportButton = () => {
   const { pathname } = useLocation();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const { stationId } = useListParams();
@@ -71,7 +71,8 @@ const ExportButton = () => {
           const url = cursor
             ? `${config.endpoint}?cursor=${cursor}`
             : config.endpoint;
-          const res = await getFullData(url, token);
+          // const res = await getFullData(url, token);
+          const res = await getFullData(url);
 
           if (res?.status !== 200) {
             handleAsyncError(dispatch, "Unable to get data! try again");
@@ -112,7 +113,10 @@ const ExportButton = () => {
       firstParams.set("page", 1);
       firstParams.set("limit", limit);
 
-      const firstRes = await getFullData(`${baseUrl}?${firstParams}`, token);
+      const firstRes = await getFullData(
+        `${baseUrl}?${firstParams}`,
+        // token
+      );
 
       if (firstRes?.status !== 200) {
         handleAsyncError(dispatch, "Unable to get data! try again");
@@ -138,7 +142,10 @@ const ExportButton = () => {
           params.set("page", page);
           params.set("limit", limit);
 
-          return getFullData(`${baseUrl}?${params}`, token);
+          return getFullData(
+            `${baseUrl}?${params}`,
+            // token
+          );
         });
 
         const responses = await Promise.all(requests);

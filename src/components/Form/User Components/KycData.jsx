@@ -1,10 +1,10 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { getData } from "../../../Data";
 import React, { useEffect, useState } from "react";
 import { handleAsyncError } from "../../../utils/Helper/handleAsyncError";
 
 const KycData = ({ userId = "" }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [kycRes, setKycRes] = useState({
     data: null,
     loading: false,
@@ -18,7 +18,10 @@ const KycData = ({ userId = "" }) => {
         ...prev,
         loading: true,
       }));
-      const response = await getData(`/get-kyc-data?userId=${userId}`, token);
+      const response = await getData(
+        `/get-kyc-data?userId=${userId}`,
+        // token
+      );
       if (response?.status === 200) {
         setKycRes((prev) => ({
           ...prev,

@@ -7,7 +7,7 @@ import { updateStationPayment } from "../../Redux/VehicleSlice/VehicleSlice";
 
 const Switch = ({ value = false, id, keyName, onClose }) => {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(false);
   const [isActive, setIsActive] = useState(
     value === "active" || value === true,
@@ -32,7 +32,7 @@ const Switch = ({ value = false, id, keyName, onClose }) => {
           key: keyName,
           value: newValue,
         },
-        token,
+        // token,
       );
 
       if (!response?.success) {

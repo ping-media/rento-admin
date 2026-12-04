@@ -12,7 +12,7 @@ import { bookingDetailsPath } from "../../utils/maintenance";
 const UserRideTimeLine = () => {
   const { id: userId } = useParams();
   const { userRideInfo } = useSelector((state) => state.vehicles);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [ridesLoading, setRidesLoading] = useState(false);
   const location = useLocation();
   const dispatch = useDispatch();
@@ -24,7 +24,10 @@ const UserRideTimeLine = () => {
     (async () => {
       try {
         setRidesLoading(true);
-        const response = await getData(`/getBookings?userId=${userId}`, token);
+        const response = await getData(
+          `/getBookings?userId=${userId}`,
+          // token
+        );
         if (response?.status === 200) {
           dispatch(addUserRideInfo(response?.data));
         }

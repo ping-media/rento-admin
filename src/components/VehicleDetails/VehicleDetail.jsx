@@ -30,7 +30,7 @@ const VehicleDetail = () => {
   );
   const { id } = useParams();
   const dispatch = useDispatch();
-  const { token, loggedInRole } = useSelector((state) => state.user);
+  const { isAuthenticated, loggedInRole } = useSelector((state) => state.user);
   const [collectedData, setCollectedData] = useState(null);
   // for adding maintenance records in bulk
   const [maintenanceVehicleId, setMaintenanceVehicleId] = useState([]);
@@ -39,10 +39,11 @@ const VehicleDetail = () => {
   const [docsVehicleId, setDocsVehicleId] = useState("");
 
   const fetchCollectedData = async (stationUrl, vehicleMaster) => {
-    const vehicleResponse = await getData(vehicleMaster, token);
+    // const vehicleResponse = await getData(vehicleMaster, token);
+    const vehicleResponse = await getData(vehicleMaster);
     const stationResponse = await getData(
       endPointBasedOnKey[stationUrl],
-      token,
+      // token,
     );
 
     if (vehicleResponse && stationResponse) {
@@ -55,37 +56,42 @@ const VehicleDetail = () => {
 
   // through this we are fetching single vehicle data
   useEffect(() => {
-    if (!id || !token || tempLoading?.operation?.trim()?.length > 0) return;
+    // if (!id || !token || tempLoading?.operation?.trim()?.length > 0) return;
+    if (!id || !isAuthenticated || tempLoading?.operation?.trim()?.length > 0)
+      return;
 
     const fetchData = async () => {
       try {
-        await fetchVehicleMasterById(
-          dispatch,
-          id,
-          token,
-          "/getAllVehiclesData",
-        );
+        await fetchVehicleMasterById(dispatch, id, null, "/getAllVehiclesData");
       } catch (error) {
         console.error(error);
       }
     };
 
     fetchData();
-  }, [id, token, dispatch, tempLoading?.operation]);
+    // }, [id, token, dispatch, tempLoading?.operation]);
+  }, [id, isAuthenticated, dispatch, tempLoading?.operation]);
 
   useEffect(() => {
     if (
       vehicleMaster?.length !== 1 ||
-      !token ||
+      !isAuthenticated ||
       tempLoading?.operation?.trim()?.length > 0
     )
       return;
+    // if (
+    //   vehicleMaster?.length !== 1 ||
+    //   !token ||
+    //   tempLoading?.operation?.trim()?.length > 0
+    // )
+    //   return;
 
     fetchCollectedData(
       "stationId",
       `/getVehicleMasterData?_id=${vehicleMaster[0]?.vehicleMasterId}`,
     );
-  }, [vehicleMaster, token, tempLoading?.operation]);
+    // }, [vehicleMaster, token, tempLoading?.operation]);
+  }, [vehicleMaster, isAuthenticated, tempLoading?.operation]);
 
   const vehicle = useMemo(() => vehicleMaster?.[0] || {}, [vehicleMaster]);
 

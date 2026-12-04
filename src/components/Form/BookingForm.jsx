@@ -15,7 +15,7 @@ import { addNewAddOnData } from "../../Redux/GeneralSlice/GeneralSlice";
 import { bookingDetailsPath } from "../../utils/maintenance";
 
 const BookingForm = ({ handleFormSubmit, loading }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -293,7 +293,7 @@ const BookingForm = ({ handleFormSubmit, loading }) => {
           paymentMethod: result?.paymentMethod,
           isAdminBooking: true,
         },
-        token,
+        // token,
       );
 
       if (result?.paymentMethod === "cash") {
@@ -320,7 +320,7 @@ const BookingForm = ({ handleFormSubmit, loading }) => {
               type:
                 paymentMethodStatus === "partiallyPay" ? "partiallyPay" : "",
             },
-            token,
+            // token,
           );
           if (paymentLinkResponse?.linkCreated === true) {
             handleAsyncError(dispatch, "Ride booked successfully", "success");
@@ -347,7 +347,7 @@ const BookingForm = ({ handleFormSubmit, loading }) => {
       <div className="flex flex-wrap gap-4">
         <BookingStepOne
           data={formData?.stepOneData}
-          token={token}
+          // token={token}
           onNext={handleNext}
           setFormData={setFormData}
         />

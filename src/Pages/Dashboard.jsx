@@ -26,7 +26,7 @@ const Dashboard = () => {
   const { dasboardDataCount, loading } = useSelector(
     (state) => state.dashboard,
   );
-  const { token, loggedInRole, userStation } = useSelector(
+  const { isAuthenticated, loggedInRole, userStation } = useSelector(
     (state) => state.user,
   );
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -36,20 +36,20 @@ const Dashboard = () => {
 
   //fetching dashboard data
   useEffect(() => {
-    if (!token || currentMonth === "") return;
+    if (!isAuthenticated || currentMonth === "") return;
     // for manager role
     const roleBaseFilter =
       loggedInRole === "manager" ? `?stationId=${userStation?.stationId}` : "";
 
     fetchDashboardData(
       dispatch,
-      token,
+      null,
       roleBaseFilter,
       navigate,
       currentMonth,
       dasboardDataCount,
     );
-  }, [token, loggedInRole, currentMonth]);
+  }, [loggedInRole, currentMonth]);
 
   const dataCountResult = useMemo(() => {
     if (!dasboardDataCount?.dashboard) return [];
@@ -84,7 +84,7 @@ const Dashboard = () => {
     [dasboardDataCount],
   );
 
-  if (!token || loading || !dasboardDataCount?.dashboard) {
+  if (!isAuthenticated || loading || !dasboardDataCount?.dashboard) {
     return <DashboardSeleton />;
   }
 
@@ -110,7 +110,7 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-[3fr_7fr] gap-5">
         <div className="min-w-0">
           <DailyTransactionsCard
-            token={token}
+            token={null}
             loggedInRole={loggedInRole}
             stationId={userStation?.stationId}
             selectedMonth={currentMonth}

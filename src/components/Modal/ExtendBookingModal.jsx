@@ -91,7 +91,7 @@ const ExtendBookingModal = ({ bookingData, setWhatsappModal }) => {
           ".000Z",
           "Z",
         )}&BookingEndDateAndTime=${newDate}&excludeBookingId=${bookingData._id}`,
-        token,
+        // token,
       );
       if (isVehicleFree?.status === 200) {
         setFreeVehicle(
@@ -236,7 +236,7 @@ const ExtendBookingModal = ({ bookingData, setWhatsappModal }) => {
           extensionNote,
           data,
         },
-        token,
+        // token,
       );
       if (order?.success) {
         setExtensionDays(0);

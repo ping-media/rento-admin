@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { getData } from "../Data";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 
@@ -13,7 +13,7 @@ const useAvailableVehicles = ({
   enabled = true,
   limit = 10,
 }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const hasInitiallyLoaded = useRef(false);
 
   const [vehicles, setVehicles] = useState([]);
@@ -54,7 +54,8 @@ const useAvailableVehicles = ({
         endpoint += `&search=${encodeURIComponent(search.trim())}`;
       }
 
-      const response = await getData(endpoint, token);
+      // const response = await getData(endpoint, token);
+      const response = await getData(endpoint);
 
       if (response?.status === 200) {
         setVehicles(response.data || []);

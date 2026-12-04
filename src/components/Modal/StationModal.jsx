@@ -26,7 +26,7 @@ const AddonModal = () => {
     ? `/getStationData?search=${debouncedValue}&page=1&limit=10`
     : null;
 
-  const { data, hookLoading, token } = useFetch(url);
+  const { data, hookLoading } = useFetch(url);
 
   const [selectedStation, setSelectedStation] = useState([]);
 
@@ -42,7 +42,7 @@ const AddonModal = () => {
       const response = await postData(
         `/updateVehicleMasterwithVehicles?_id=${tempData._id}`,
         newData,
-        token,
+        // token,
       );
 
       if (response.success) {

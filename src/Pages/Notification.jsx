@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import UserSearchInput from "../components/InputAndDropdown/UserSearchInput";
 import { postData } from "../Data/index";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import Spinner from "../components/Spinner/Spinner";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 
 const Notification = () => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [selectedUsers, setSelectedUsers] = useState([]);
@@ -27,7 +27,7 @@ const Notification = () => {
       const response = await postData(
         "/notifications/send",
         { userIds, title, message },
-        token,
+        // token,
       );
       setResult(response);
       //   reset everything
@@ -64,7 +64,7 @@ const Notification = () => {
         <form onSubmit={handleSubmit} className="p-4 flex flex-col gap-4">
           {/* User search */}
           <UserSearchInput
-            token={token}
+            token={null}
             inputValue={inputValue}
             setInputValue={setInputValue}
             selectedUsers={selectedUsers}

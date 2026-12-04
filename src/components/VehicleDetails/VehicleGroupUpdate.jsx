@@ -21,7 +21,7 @@ const VehicleGroupUpdate = ({
   setMaintenanceVehicleId,
   isMaintenanceAdd,
 }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [allVehicles, setAllVehicles] = useState([]);
   const [vehicleStats, setVehicleStats] = useState({
     freeCount: 0,
@@ -50,7 +50,8 @@ const VehicleGroupUpdate = ({
 
       const endpoint = `/getAllVehiclesIdsData?${params.toString()}`;
 
-      const response = await getData(endpoint, token);
+      // const response = await getData(endpoint, token);
+      const response = await getData(endpoint);
       if (response.status == 200) {
         const data = response?.data ?? [];
         const ids = data.length
@@ -69,7 +70,8 @@ const VehicleGroupUpdate = ({
     } finally {
       setLoading(false);
     }
-  }, [token, vehicleName, stationId]);
+    // }, [token, vehicleName, stationId]);
+  }, [vehicleName, stationId]);
 
   useEffect(() => {
     if (!vehicleName && !stationId) return;
@@ -183,7 +185,7 @@ const VehicleGroupUpdate = ({
       const response = await postData(
         "/maintenanceVehicle",
         { maintenanceIds, endDate },
-        token,
+        // token,
       );
       if (response?.success === true) {
         await FetchVehiclesId();

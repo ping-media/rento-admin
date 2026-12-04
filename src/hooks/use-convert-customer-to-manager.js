@@ -5,7 +5,10 @@ import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 import { generateTempPassword, passwordRules } from "../utils/Helper/password";
 import { isValidEmail } from "../utils/Helper/email";
 
-export const useConvertCustomerToManager = ({ token, onSuccess } = {}) => {
+export const useConvertCustomerToManager = ({
+  // token,
+  onSuccess,
+} = {}) => {
   const dispatch = useDispatch();
   const [target, setTarget] = useState(null);
   const [password, setPassword] = useState("");
@@ -43,7 +46,7 @@ export const useConvertCustomerToManager = ({ token, onSuccess } = {}) => {
       const response = await postData(
         "/change-user-role",
         { _id: target._id, password },
-        token,
+        // token,
       );
       if (response?.status === 200 || response?.success) {
         handleAsyncError(dispatch, "Customer changed to manager", "success");

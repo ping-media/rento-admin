@@ -9,7 +9,7 @@ import { updateStationWeeklyOff } from "../../Redux/VehicleSlice/VehicleSlice";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 
 const StationWeekOff = () => {
-  const { loggedInRole, token } = useSelector((state) => state.user);
+  const { loggedInRole } = useSelector((state) => state.user);
   const { vehicleMaster } = useSelector((state) => state.vehicles);
   const savedWeeklyOff = toWeeklyOffValue(vehicleMaster?.[0]?.stationWeeklyOff);
   const [weeklyOffValue, setWeeklyOffValue] = useState(savedWeeklyOff);
@@ -29,7 +29,7 @@ const StationWeekOff = () => {
           _id: vehicleMaster?.[0]?._id,
           stationWeeklyOff: fromWeeklyOffValue(weeklyOffValue),
         },
-        token,
+        // token,
       );
       if (response?.status === 200) {
         dispatch(updateStationWeeklyOff(response.data.stationWeeklyOff));

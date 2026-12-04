@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { handleAsyncError } from "../../../utils/Helper/handleAsyncError";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import Input from "../../InputAndDropdown/Input";
 import Spinner from "../../Spinner/Spinner";
 import { postData } from "../../../Data";
 
 const CreateCustomerForm = ({ handleUserCreated }) => {
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
   const [loading, setLoading] = useState();
   const dispatch = useDispatch();
 
@@ -26,7 +26,11 @@ const CreateCustomerForm = ({ handleUserCreated }) => {
     try {
       setLoading(true);
 
-      const response = await postData("/signup", formData, token);
+      const response = await postData(
+        "/signup",
+        formData,
+        // token
+      );
       if (response.status === 200) {
         if (response?.data) handleUserCreated?.(response.data);
         form.reset();

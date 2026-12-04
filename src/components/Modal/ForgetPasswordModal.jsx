@@ -11,7 +11,7 @@ import PasswordRulesChecklist from "../../components/InputAndDropdown/PasswordRu
 const ForgetPasswordModal = ({ userType = "", contact = "" }) => {
   const dispatch = useDispatch();
   const { isForgetModalActive } = useSelector((state) => state.sideBar);
-  const { token } = useSelector((state) => state.user);
+  // const { token } = useSelector((state) => state.user);
 
   const [formLoading, setFormLoading] = useState(false);
   const [otpLoading, setOtpLoading] = useState(false);
@@ -51,7 +51,11 @@ const ForgetPasswordModal = ({ userType = "", contact = "" }) => {
     try {
       setFormLoading(true);
 
-      const response = await postData("/forgetPassword", formData, token);
+      const response = await postData(
+        "/forgetPassword",
+        formData,
+        //  token
+      );
 
       if (response?.status === 200) {
         dispatch(toggleForgetPasswordModal());
@@ -87,7 +91,7 @@ const ForgetPasswordModal = ({ userType = "", contact = "" }) => {
     return handleSendOtp(
       "/otpGenerat",
       data,
-      token,
+      (token = null),
       dispatch,
       handleAsyncError,
       setOtpLoading,
