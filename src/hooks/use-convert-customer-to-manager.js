@@ -51,7 +51,7 @@ export const useConvertCustomerToManager = ({ token, onSuccess } = {}) => {
           email: response?.data?.email || targetEmail,
           password,
         });
-        onSuccess?.(response);
+        onSuccess?.(response, target);
       } else {
         handleAsyncError(
           dispatch,

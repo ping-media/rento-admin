@@ -19,13 +19,19 @@ const InputSearchMulti = ({
   isAdmin = true,
   skipRouteFilter = false,
   single = false, // one user only: value in/out is a string id instead of an array
+  checkAssignment = false, // show/block managers already assigned to a station
 }) => {
   const [selected, setSelected] = useState([]);
   const [userLoading, setUserLoading] = useState(false);
   const navigate = useNavigate();
 
   const { inputValue, isSearching, tempVehicleData, filteredUsers, search } =
-    useUserSearch({ token, isManagerSearch: isAdmin, skipRouteFilter });
+    useUserSearch({
+      token,
+      isManagerSearch: isAdmin,
+      skipRouteFilter,
+      checkAssignment,
+    });
   const convert = useConvertCustomerToManager({
     token,
     onSuccess: () => search(inputValue), // refresh the list, they now show up as a manager
@@ -43,6 +49,7 @@ const InputSearchMulti = ({
   };
 
   const handleSelect = (user) => {
+    if (user.isAssigned) return; // safety net, the list also disables these rows
     // customers can't be assigned directly, ask to convert them first
     if (user.userType === "customer") {
       convert.start(user);

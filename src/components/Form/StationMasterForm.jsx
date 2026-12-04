@@ -6,7 +6,7 @@ import SelectDropDown from "../InputAndDropdown/SelectDropDown";
 import { States } from "../../Data/commonData";
 import PreLoader from "../Skeleton/PreLoader";
 import { Link, useParams } from "react-router-dom";
-import InputSearch from "../InputAndDropdown/InputSearch";
+// import InputSearch from "../InputAndDropdown/InputSearch";
 import { formatHourToTime } from "../../utils/index";
 import GoogleSearchLocation from "../InputAndDropdown/GoogleSearchLocation";
 const GeneralAddOn = lazy(() => import("../general/GeneralAddOn"));
@@ -86,12 +86,24 @@ const StationMasterForm = ({ handleFormSubmit, loading }) => {
       <form onSubmit={handleFormSubmit} className="mb-5">
         <div className="flex flex-wrap gap-4">
           <div className="w-full lg:w-[48%]">
-            <InputSearch
+            {/* <InputSearch
               item={"User"}
               placeholder={"Select Station Master"}
               name={"userId"}
               token={token}
               value={id ? vehicleMaster?.[0]?.userId?.[0]?._id : ""}
+              require={true}
+            /> */}
+            <InputSearchMulti
+              item={"User"}
+              placeholder={"Select Station Master"}
+              name={"userId"}
+              token={token}
+              value={id ? vehicleMaster?.[0]?.userId?.[0]?._id : ""}
+              isAdmin={loggedInRole === "admin" ? false : true}
+              skipRouteFilter={true}
+              single
+              checkAssignment
               require={true}
             />
             <p className="mt-1 text-[13px] text-gray-500">
@@ -108,6 +120,7 @@ const StationMasterForm = ({ handleFormSubmit, loading }) => {
               value={id ? vehicleMaster?.[0]?.fleetIds?.map((u) => u._id) : []}
               isAdmin={loggedInRole === "admin" ? false : true}
               skipRouteFilter={true}
+              checkAssignment
             />
             <p className="mt-1 text-[13px] text-gray-500">
               Only managers can be assigned as fleet. They can mark attendance

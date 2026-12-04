@@ -361,10 +361,20 @@ const handleCreateAndUpdateVehicle = async (
 
   if (location?.pathname?.includes("/station-master/")) {
     const userIds = (result.userId || "").split(",").filter(Boolean);
+    const fleetIds = (result.fleetIds || "").split(",").filter(Boolean);
 
     if (userIds.length === 0) {
       setFormLoading(false);
       return handleAsyncError(dispatch, "Please assign manager first!");
+    }
+
+    // same person cannot be both station manager and fleet
+    if (userIds.some((uid) => fleetIds.includes(uid))) {
+      setFormLoading(false);
+      return handleAsyncError(
+        dispatch,
+        "You cannot assign the same user as both manager and fleet!",
+      );
     }
 
     result.userId = userIds;

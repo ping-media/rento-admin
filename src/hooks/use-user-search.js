@@ -11,6 +11,7 @@ export const useUserSearch = ({
   token,
   isManagerSearch = false,
   skipRouteFilter = false,
+  checkAssignment = false,
 }) => {
   const [inputValue, setInputValue] = useState("");
   const [isSearching, setIsSearching] = useState(false);
@@ -52,8 +53,12 @@ export const useUserSearch = ({
         params.set("userType", "manager");
       }
 
+      const basePath = checkAssignment
+        ? "/admin/getManagersWithAssignment"
+        : "/admin/getAllUsers";
+
       const data = await fetchUserDataBasedOnQuery(
-        `/admin/getAllUsers?${params.toString()}`,
+        `${basePath}?${params.toString()}`,
         token,
       );
       dispatch(addTempVehicleData(data));

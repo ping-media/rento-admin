@@ -25,15 +25,30 @@ const UserOptionList = ({
         </li>
       )}
 
-      {users.map((u) => (
-        <li
-          key={u._id}
-          className="my-2 cursor-pointer text-gray-500 w-full"
-          onClick={() => onSelect(u)}
-        >
-          {u.firstName} {u.lastName} | {u.contact} | {u.userType}
-        </li>
-      ))}
+      {users.map((u) => {
+        const assigned = !!u.isAssigned;
+
+        return (
+          <li
+            key={u._id}
+            aria-disabled={assigned}
+            className={`my-2 w-full ${
+              assigned
+                ? "cursor-not-allowed text-gray-400"
+                : "cursor-pointer text-gray-500"
+            }`}
+            onClick={assigned ? undefined : () => onSelect(u)}
+          >
+            {u.firstName} {u.lastName} | {u.contact} | {u.userType}
+            {assigned && (
+              <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
+                Already {u.assignment?.role === "fleet" ? "fleet" : "manager"}{" "}
+                at {u.assignment?.stationName}
+              </span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   </div>
 );
