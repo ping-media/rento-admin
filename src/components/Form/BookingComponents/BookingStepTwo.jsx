@@ -114,29 +114,6 @@ const BookingStepTwo = ({
     // CouponLoading,
   ]);
 
-  // for fetching coupon
-  // const fetchCoupons = useCallback(async () => {
-  //   try {
-  //     setCouponLoading(true);
-
-  //     const endpoint = couponName
-  //       ? `/getCoupons?search=${couponName}&page=1&limit=25`
-  //       : `/getCoupons?page=1&limit=25`;
-
-  //     const response = await getData(endpoint, token);
-
-  //     if (response?.status === 200) {
-  //       setCouponData(response.data);
-  //     }
-  //   } finally {
-  //     setCouponLoading(false);
-  //   }
-  // }, [couponName]);
-
-  // useEffect(() => {
-  //   fetchCoupons();
-  // }, [fetchCoupons]);
-
   useEffect(() => {
     (async () => {
       try {

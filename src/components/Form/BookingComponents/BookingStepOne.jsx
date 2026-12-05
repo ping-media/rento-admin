@@ -8,7 +8,7 @@ import PreLoader from "../../Skeleton/PreLoader";
 import { endPointBasedOnKey } from "../../../Data/commonData";
 import SelectDropDown from "../../InputAndDropdown/SelectDropDown";
 import { fetchStationBasedOnLocation } from "../../../Data/Function";
-import { isDuration24Hours } from "../../../utils/index";
+import { isDuration24Hours, isVehicleUnavailable } from "../../../utils/index";
 import { DateRange } from "../../../components/DateTimePicker/DateRange";
 import { BookingPlan } from "./BookingPlan";
 import ModalWrapper from "../../Modal/ModalWrapper";
@@ -163,6 +163,28 @@ const BookingStepOne = ({
     vehiclesFilter,
   ]);
 
+  // keep selected vehicle in sync with fresh date-range pricing after every refetch
+  useEffect(() => {
+    if (!vehicleId || !suggestedData?.length) return;
+
+    const freshVehicle = suggestedData.find((v) => v._id === vehicleId);
+
+    // not in the list (e.g. dropdown search is filtering it out), so leave the selection alone
+    if (!freshVehicle) return;
+
+    if (isVehicleUnavailable(freshVehicle)) {
+      setVehicleId("");
+      setSlectedVehicle(null);
+      handleAsyncError(
+        dispatch,
+        "Selected vehicle is not available for the chosen dates. Please select another.",
+      );
+      return;
+    }
+
+    setSlectedVehicle(freshVehicle);
+  }, [suggestedData]);
+
   // fetching stationId and LocationId
   const fetchCollectedData = async (locationUrl) => {
     const locationResponse = await getData(
@@ -234,6 +256,7 @@ const BookingStepOne = ({
           item={"Vehicle"}
           name={"vehicleTableId"}
           options={suggestedData}
+          value={vehicleId}
           setValueChanger={setVehicleId}
           setSelectedChanger={setSlectedVehicle}
           require={true}
