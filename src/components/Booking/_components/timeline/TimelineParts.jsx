@@ -81,19 +81,21 @@ export const NoteAction = ({ item, onAdd }) => {
 
   if (!item?.notes?.length) return <AddNoteBtn onClick={onAdd} />;
 
-  if (item.notes.length === 1) {
-    return (
-      <Tooltip
-        underLine={false}
-        buttonMessage="(?)"
-        tooltipData={
-          <p className="max-w-60 text-wrap">
-            {item.notes[0]?.value} | {item.notes[0]?.key}
-          </p>
-        }
-      />
-    );
-  }
-
   return null;
+};
+
+export const NoteTooltip = ({ item }) => {
+  if (item?.PaymentLink || item?.notes?.length !== 1) return null;
+
+  return (
+    <Tooltip
+      underLine={false}
+      buttonMessage="(?)"
+      tooltipData={
+        <p className="max-w-60 text-wrap">
+          {item.notes[0]?.value} | {item.notes[0]?.key}
+        </p>
+      }
+    />
+  );
 };

@@ -16,6 +16,7 @@ import {
 import BookingTimelineSkeleton from "./_components/timeline/BookingTimelineSkeleton";
 import {
   NoteAction,
+  NoteTooltip,
   TitleWithPerformer,
   ServiceDetails,
 } from "./_components/timeline/TimelineParts";
@@ -290,12 +291,15 @@ const BookingTimeLine = () => {
                         ) : (
                           <div className="space-y-1">
                             <div className="flex items-start justify-between gap-2">
-                              <h3 className="font-bold text-gray-800 text-sm">
-                                <TitleWithPerformer
-                                  title={getDisplayTitle(item?.title)}
-                                  createdBy={item?.createdBy}
-                                />
-                              </h3>
+                              <div className="flex items-center gap-1 min-w-0">
+                                <h3 className="font-bold text-gray-800 text-sm">
+                                  <TitleWithPerformer
+                                    title={getDisplayTitle(item?.title)}
+                                    createdBy={item?.createdBy}
+                                  />
+                                </h3>
+                                <NoteTooltip item={item} />
+                              </div>
 
                               {item?.extended !== true &&
                                 item?.PaymentLink &&
