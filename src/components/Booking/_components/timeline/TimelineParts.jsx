@@ -1,5 +1,6 @@
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import Tooltip from "../../../Tooltip/Tooltip";
+import { formatPrice } from "../../../../utils";
 
 export const AddNoteBtn = ({ onClick }) => (
   <button

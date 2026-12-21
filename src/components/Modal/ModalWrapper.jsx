@@ -24,6 +24,7 @@ const ModalWrapper = ({
   zIndexClass = "z-40",
   overlayClassName = "",
   className = "", // extra classes for the white panel
+  overlayStyle,
 }) => {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -55,14 +56,17 @@ const ModalWrapper = ({
       onMouseDown={handleOverlay}
     >
       <div
-        className={`flex min-h-full justify-center pb-6 ${
-          position === "center"
-            ? "items-center py-6"
-            : position === "responsive"
-              ? "items-start pt-6 sm:items-center sm:py-6"
-              : "items-start pt-24 sm:pt-40"
+        className={`flex min-h-full justify-center ${
+          position === "bottom"
+            ? "items-end"
+            : position === "center"
+              ? "items-center py-6"
+              : position === "responsive"
+                ? "items-start pb-6 pt-6 sm:items-center sm:py-6"
+                : "items-start pb-6 pt-24 sm:pt-40"
         }`}
         onMouseDown={handleOverlay}
+        style={overlayStyle}
       >
         <div
           role="dialog"

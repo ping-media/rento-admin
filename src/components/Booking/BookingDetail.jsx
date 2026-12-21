@@ -1,7 +1,7 @@
 import { lazy, memo, Suspense, useMemo, useState } from "react";
 import { formatFullDateAndTime } from "../../utils/index";
 import { DetailsSkeleton } from "../../components/Skeleton/DetailSkeleton";
-import CancelNoteSection from "./_components/left-booking-details/CancelNoteSection";
+// import CancelNoteSection from "./_components/left-booking-details/CancelNoteSection";
 import CustomerSection from "./_components/left-booking-details/CustomerSection";
 import RightSection from "./_components/right-booking-details/RightSection";
 import { Star } from "@mui/icons-material";
@@ -155,9 +155,9 @@ const BookingDetail = ({
               : ""
           }`}
         >
-          {CancelNotes?.length > 0 && (
+          {/* {CancelNotes?.length > 0 && (
             <CancelNoteSection CancelNotes={CancelNotes} />
-          )}
+          )} */}
 
           <CustomerSection
             tab={tab}

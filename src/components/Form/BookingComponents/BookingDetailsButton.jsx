@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import Button from "../../Buttons/Button";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   toggleAddonModal,
   toggleBookingExtendModal,
@@ -10,11 +10,19 @@ import {
   toggleRideEndModal,
   toogleKycModalActive,
 } from "../../../Redux/SideBarSlice/SideBarSlice";
-import GenerateInvoiceButton from "../../Table/GenerateInvoiceButton";
+// import GenerateInvoiceButton from "../../Table/GenerateInvoiceButton";
 import { getData } from "../../../Data/index";
 import { handleAsyncError } from "../../../utils/Helper/handleAsyncError";
 import { addTempVehicleData } from "../../../Redux/VehicleSlice/VehicleSlice";
 import { handleWhatsappLink } from "../../../utils/whatsapp";
+import { canTransferStation } from "../../../utils/stationTransfer";
+
+const StationTransferModal = lazy(
+  () => import("../../Modal/StationTransfer/StationTransferModal"),
+);
+const InvoicePartsModal = lazy(
+  () => import("../../Modal/InvoiceParts/InvoicePartsModal"),
+);
 
 const BookingDetailsButton = ({
   booking,
@@ -22,10 +30,13 @@ const BookingDetailsButton = ({
   vehicleLoading,
   setRateCustomer,
   setWhatsappModal,
+  onTransferred,
 }) => {
   const { isUploadPickupImageActive } = useSelector((state) => state.sideBar);
   const [reminderLoading, setReminderLoading] = useState(false);
-  const [loadingStates, setLoadingStates] = useState({});
+  // const [loadingStates, setLoadingStates] = useState({});
+  const [transferOpen, setTransferOpen] = useState(false);
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
   const { token, loggedInRole } = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
@@ -155,6 +166,36 @@ const BookingDetailsButton = ({
           />
         )}
 
+        {!(
+          booking?.rideStatus === "completed" ||
+          booking?.bookingStatus === "canceled"
+        ) && (
+          <button
+            className="text-sm font-medium bg-theme text-gray-100 px-1.5 rounded shadow-md py-1 disabled:bg-theme/75"
+            type="button"
+            onClick={() => dispatch(toggleChangeVehicleModal())}
+          >
+            Change Vehicle
+          </button>
+        )}
+
+        {!["completed", "canceled"].includes(booking?.rideStatus) && (
+          <Button
+            title={"Send Reminder"}
+            fn={handleSendRemainder}
+            disable={
+              booking?.bookingStatus === "canceled" ||
+              booking?.rideStatus === "completed"
+            }
+            loading={reminderLoading}
+            customLoadingMessage="sending"
+          />
+        )}
+
+        {canTransferStation(booking, loggedInRole) && (
+          <Button title={"Transfer Booking"} fn={() => setTransferOpen(true)} />
+        )}
+
         {/* for cancel ride */}
         {((loggedInRole === "admin" && booking?.rideStatus !== "completed") ||
           !(
@@ -203,45 +244,37 @@ const BookingDetailsButton = ({
             <Button title={"Add-On"} fn={() => dispatch(toggleAddonModal())} />
           )}
 
-        {!(
-          booking?.rideStatus === "completed" ||
-          booking?.bookingStatus === "canceled"
-        ) && (
-          <button
-            className="text-sm font-medium bg-theme text-gray-100 px-1.5 rounded shadow-md py-1 disabled:bg-theme/75"
-            type="button"
-            onClick={() => dispatch(toggleChangeVehicleModal())}
-          >
-            Change Vehicle
-          </button>
-        )}
-
-        {!["completed", "canceled"].includes(booking?.rideStatus) && (
-          <Button
-            title={"Send Reminder"}
-            fn={handleSendRemainder}
-            disable={
-              booking?.bookingStatus === "canceled" ||
-              booking?.rideStatus === "completed"
-            }
-            loading={reminderLoading}
-            customLoadingMessage="sending"
-          />
-        )}
-
         {booking?.rideStatus === "completed" && booking?.isRated === false && (
           <Button title={"Rate Customer"} fn={() => setRateCustomer(true)} />
         )}
 
         {booking?.bookingStatus !== "canceled" &&
           booking?.paymentStatus !== "pending" && (
-            <GenerateInvoiceButton
-              item={booking}
-              loadingStates={loadingStates}
-              setLoadingStates={setLoadingStates}
-            />
+            <Button title={"Invoices"} fn={() => setInvoiceOpen(true)} />
           )}
+        {/* <GenerateInvoiceButton
+                        item={booking}
+                        loadingStates={loadingStates}
+                        setLoadingStates={setLoadingStates}
+                      /> */}
       </div>
+      {transferOpen && (
+        <Suspense fallback={null}>
+          <StationTransferModal
+            booking={booking}
+            onClose={() => setTransferOpen(false)}
+            onTransferred={onTransferred}
+          />
+        </Suspense>
+      )}
+      {invoiceOpen && (
+        <Suspense fallback={null}>
+          <InvoicePartsModal
+            booking={booking}
+            onClose={() => setInvoiceOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

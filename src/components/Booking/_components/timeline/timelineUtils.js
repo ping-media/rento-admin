@@ -106,3 +106,19 @@ export const getExtensionRange = (extension, item) => ({
     item?.endDate ??
     item?.extendDate,
 });
+
+export const getCancelNote = (item) => {
+  if (!item?.title?.includes("Cancelled")) return null;
+  const note = item?.cancelNote?.trim();
+  return note || null;
+};
+
+export const getPaymentNote = (item) => {
+  if (!item?.title?.includes("Payment Updated")) return null;
+  const note = item?.paymentNote?.trim();
+  return note || null;
+};
+
+export const isChangePaymentUpdated = (title) =>
+  typeof title === "string" &&
+  title.toLowerCase().includes("change payment updated");

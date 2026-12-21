@@ -76,10 +76,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
   //   for fetching vehicle based on  dynamic date and time
   useEffect(() => {
     if (!isChangeVehicleModalActive) return;
-    // if (isSegmentExpired) {
-    //   setFreeVehicles([]);
-    //   return;
-    // }
 
     (async () => {
       try {
@@ -104,12 +100,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
             vehicleData !== null && vehicleData?.bookingId?.trim() !== ""
               ? vehicleData?.reason
               : null;
-          // const customMessage =
-          //   vehicleData !== null
-          //     ? vehicleData?.bookingId?.trim() !== ""
-          //       ? `${vehicleData?.reason} and booking id is ${vehicleData?.bookingId}`
-          //       : vehicleData?.reason
-          //     : null;
           return handleAsyncError(
             dispatch,
             customMessage !== null ? customMessage : response?.message,
@@ -130,7 +120,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
     try {
       setPreviewLoading(true);
       setPreviewData(null);
-      // setExtendRequired(false);
 
       const response = await postData(
         "/vehicleChangePreview",
@@ -147,9 +136,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
       } else {
         handleAsyncError(dispatch, response?.message);
         setSelectedVehicle(null);
-        // setExtendRequired(
-        //   response?.message?.toLowerCase().includes("extend the ride") || false,
-        // );
       }
     } catch (error) {
       handleAsyncError(dispatch, error?.message);
@@ -195,7 +181,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
       setPreviewData(null);
       setVehicleId("");
       setShowBreakdown(false);
-      // setExtendRequired(false);
     }
   }, [isChangeVehicleModalActive]);
 
@@ -206,7 +191,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
     setPreviewData(null);
     setVehicleId("");
     setShowBreakdown(false);
-    // setExtendRequired(false);
     return dispatch(toggleChangeVehicleModal());
   };
 
@@ -268,23 +252,6 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
               update the pending payment in order to change vehicle.
             </p>
           )}
-          {/* {(isSegmentExpired || extendRequired) && (
-            <p className="text-left text-xs lg:text-sm text-theme italic mb-2">
-              <span className="font-bold mr-1">Note:</span>
-              No remaining days left in this segment. Please extend the ride
-              first to change the vehicle.
-            </p>
-          )} */}
-          {/* {previewData?.priceSummary?.effectivePaid > 0 &&
-            previewData?.priceSummary?.isExtraPayment && (
-              <p className="text-left text-xs lg:text-sm text-orange-500 italic mb-2">
-                <span className="font-bold mr-1">Note:</span>₹
-                {formatPrice(previewData?.priceSummary?.effectivePaid)} already
-                paid. Remaining amount of ₹
-                {formatPrice(previewData?.priceSummary?.pendingPayment)} to be
-                collected.
-              </p>
-            )} */}
           {previewData?.isVehicleConflicted && (
             <p className="text-left text-xs lg:text-sm text-yellow-500 italic mb-2">
               <span className="font-bold mr-1">Warning:</span>
@@ -400,13 +367,7 @@ const ChangeVehicleModal = ({ bookingData, onVehicleChange = null }) => {
             <button
               type="submit"
               className="bg-theme px-4 py-2 text-gray-100 inline-flex gap-2 rounded-md hover:bg-theme-dark transition duration-300 ease-in-out shadow-lg hover:shadow-none disabled:bg-gray-400 w-full items-center justify-center"
-              disabled={
-                isDisabled ||
-                // isSegmentExpired ||
-                // extendRequired ||
-                formLoading ||
-                selectedVehicle === null
-              }
+              disabled={isDisabled || formLoading || selectedVehicle === null}
             >
               {!formLoading ? (
                 "Change vehicle"

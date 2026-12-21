@@ -9,6 +9,11 @@ import {
   calculateBookingPrice,
   calculateExtensionAmount,
 } from "../../utils/calculateBookingPrice";
+import {
+  getAdjustedTotal,
+  getTransferAdjustment,
+  withSettledDisplay,
+} from "../../utils/stationTransfer";
 
 const EXCLUDED_BOOKING_PRICE_KEYS = new Set([
   "totalPrice",
@@ -148,15 +153,42 @@ const getDiffNet = (bp) => {
 };
 
 const BookingFareDetails = ({ rides }) => {
-  const totalBookingPrice = calculateBookingPrice(rides?.bookingPrice);
+  // const totalBookingPrice = calculateBookingPrice(rides?.bookingPrice);
+  const totalBookingPrice = getAdjustedTotal(
+    rides?.bookingPrice,
+    calculateBookingPrice(rides?.bookingPrice),
+  );
   const extensionAmount = calculateExtensionAmount(rides?.bookingPrice);
   const diffNet = getDiffNet(rides?.bookingPrice);
-  // const baseBookingPrice = totalBookingPrice - extensionAmount;
+  const adjustment = getTransferAdjustment(rides?.bookingPrice);
   const baseBookingPrice = totalBookingPrice - extensionAmount - diffNet;
 
-  const mainRows = buildMainRows(rides, baseBookingPrice);
+  // const mainRows = buildMainRows(rides, baseBookingPrice);
+  const mainRows = buildMainRows(
+    { ...rides, bookingPrice: withSettledDisplay(rides?.bookingPrice) },
+    baseBookingPrice,
+  );
+  const isSettled =
+    rides?.bookingPrice !== withSettledDisplay(rides?.bookingPrice);
 
   if (!rides) return null;
+
+  // const vehicleChangeRow = diffNet !== 0 && (
+  const vehicleChangeRow = diffNet !== 0 && !isSettled && (
+    <li className="flex items-center justify-between mt-1 my-1">
+      <p className="text-sm capitalize text-left">
+        Vehicle Change
+        <small className="text-xs mx-1 block text-gray-400 italic">
+          {diffNet > 0 ? "(Extra paid)" : "(Refunded)"}
+        </small>
+      </p>
+      <p className="text-sm font-semibold text-right">
+        {diffNet < 0
+          ? `- ₹${formatPrice(Math.abs(diffNet))}`
+          : `₹${formatPrice(diffNet)}`}
+      </p>
+    </li>
+  );
 
   return (
     <ul className="w-full leading-8 mb-2">
@@ -207,6 +239,20 @@ const BookingFareDetails = ({ rides }) => {
           </p>
         </li>
       )}
+      {/* extra charge or discount added by admin on station transfer */}
+      {adjustment !== 0 && (
+        <li className="flex items-center justify-between mt-1 my-1">
+          <p className="text-sm capitalize text-left">
+            {adjustment > 0 ? "Extra Charge" : "Discount"}
+            <small className="text-xs mx-1 block text-gray-400 italic">
+              (added by admin on station transfer)
+            </small>
+          </p>
+          <p className="font-semibold text-right">
+            {`${adjustment > 0 ? "+" : "-"} ₹${formatPrice(Math.abs(adjustment))}`}
+          </p>
+        </li>
+      )}
       {/* user paid */}
       {rides?.bookingPrice?.userPaid > 0 &&
         rides?.paymentStatus !== "pending" && (
@@ -247,7 +293,7 @@ const BookingFareDetails = ({ rides }) => {
         </li>
       )}
 
-      {diffNet !== 0 && (
+      {/* {diffNet !== 0 && (
         <li className="flex items-center justify-between mt-1 my-1">
           <p className="text-sm capitalize text-left">
             Vehicle Change
@@ -261,7 +307,8 @@ const BookingFareDetails = ({ rides }) => {
               : `₹${formatPrice(diffNet)}`}
           </p>
         </li>
-      )}
+      )} */}
+      {vehicleChangeRow}
 
       {/* total price */}
       <li className="flex items-center justify-between mt-1 border-t-2 pt-2 my-2">
