@@ -12,10 +12,14 @@ import {
   formatDateTime,
   getPaymentStatus,
   buildTimelineEntries,
+  getCancelNote,
+  isChangePaymentUpdated,
+  getPaymentNote,
 } from "./_components/timeline/timelineUtils";
 import BookingTimelineSkeleton from "./_components/timeline/BookingTimelineSkeleton";
 import {
   NoteAction,
+  NoteTooltip,
   TitleWithPerformer,
   ServiceDetails,
 } from "./_components/timeline/TimelineParts";
@@ -24,6 +28,9 @@ import {
   ExtensionDetails,
 } from "./_components/timeline/ExtensionCards";
 import AmountRow from "./_components/timeline/AmountRow";
+import CancelNote from "./_components/timeline/CancelNote";
+import TransferDetails from "./_components/timeline/TransferDetails";
+import VehicleChangeDetails from "./_components/timeline/VehicleChangeDetails";
 import { isHiddenEvent } from "./_components/timeline/timelineConfig";
 const BookingTimelineNoteModal = lazy(
   () => import("../../components/Modal/BookingTimelineNoteModal"),
@@ -159,14 +166,37 @@ const BookingTimeLine = () => {
                             item?.title?.includes("Changed")
                           ) ? (
                           <>
-                            <div className="flex items-center gap-2">
-                              <h3 className="font-bold capitalize text-gray-800 text-sm">
-                                <TitleWithPerformer
-                                  title={item?.title}
-                                  createdBy={item?.createdBy}
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-center gap-1 min-w-0">
+                                <h3 className="font-bold capitalize text-gray-800 text-sm">
+                                  <TitleWithPerformer
+                                    title={item?.title}
+                                    createdBy={item?.createdBy}
+                                  />
+                                </h3>
+                                {isChangePaymentUpdated(item?.title) && (
+                                  <NoteTooltip item={item} />
+                                )}
+                              </div>
+
+                              {isChangePaymentUpdated(item?.title) && (
+                                <NoteAction
+                                  item={item}
+                                  onAdd={() => handleOpenNote(index)}
                                 />
-                              </h3>
+                              )}
                             </div>
+
+                            <CancelNote note={getCancelNote(item)} />
+
+                            <CancelNote
+                              note={getPaymentNote(item)}
+                              label="Note"
+                            />
+
+                            {item?.title === "Station Transferred" && (
+                              <TransferDetails item={item} />
+                            )}
 
                             {item?.bookingEndDateAndTime && (
                               <p className="text-gray-700 leading-tight text-sm">
@@ -178,37 +208,39 @@ const BookingTimeLine = () => {
                               </p>
                             )}
 
-                            {Object.keys(item)?.length > 2 && (
-                              <>
-                                {item?.vehicleName && (
-                                  <p className="text-gray-700 leading-tight text-sm">
-                                    <span className="capitalize">
-                                      {item?.vehicleName}({item?.vehicleNumber})
-                                    </span>
-                                  </p>
-                                )}
-                                {!item?.vehicleName &&
-                                item?.paymentAmount &&
-                                item?.paymentAmount > 0 ? (
-                                  <AmountRow amount={item?.paymentAmount} />
-                                ) : null}
-                                {!item?.vehicleName &&
-                                  !item?.paymentAmount &&
-                                  item?.extendedTill && (
+                            {item?.title !== "Station Transferred" &&
+                              Object.keys(item)?.length > 2 && (
+                                <>
+                                  {item?.vehicleName && (
                                     <p className="text-gray-700 leading-tight text-sm">
-                                      {item?.extendedTill}
+                                      <span className="capitalize">
+                                        {item?.vehicleName}(
+                                        {item?.vehicleNumber})
+                                      </span>
                                     </p>
                                   )}
-                                {!item?.vehicleName &&
-                                  !item?.paymentAmount &&
-                                  !item?.extendedTill &&
-                                  item?.changedTo && (
-                                    <p className="text-gray-700 leading-tight text-sm">
-                                      {item?.changedTo}
-                                    </p>
-                                  )}
-                              </>
-                            )}
+                                  {!item?.vehicleName &&
+                                  item?.paymentAmount &&
+                                  item?.paymentAmount > 0 ? (
+                                    <AmountRow amount={item?.paymentAmount} />
+                                  ) : null}
+                                  {!item?.vehicleName &&
+                                    !item?.paymentAmount &&
+                                    item?.extendedTill && (
+                                      <p className="text-gray-700 leading-tight text-sm">
+                                        {item?.extendedTill}
+                                      </p>
+                                    )}
+                                  {!item?.vehicleName &&
+                                    !item?.paymentAmount &&
+                                    !item?.extendedTill &&
+                                    item?.changedTo && (
+                                      <p className="text-gray-700 leading-tight text-sm">
+                                        {item?.changedTo}
+                                      </p>
+                                    )}
+                                </>
+                              )}
 
                             {item?.remaining_amount &&
                             Number(item?.remaining_amount) > 0 ? (
@@ -290,12 +322,15 @@ const BookingTimeLine = () => {
                         ) : (
                           <div className="space-y-1">
                             <div className="flex items-start justify-between gap-2">
-                              <h3 className="font-bold text-gray-800 text-sm">
-                                <TitleWithPerformer
-                                  title={getDisplayTitle(item?.title)}
-                                  createdBy={item?.createdBy}
-                                />
-                              </h3>
+                              <div className="flex items-center gap-1 min-w-0">
+                                <h3 className="font-bold text-gray-800 text-sm">
+                                  <TitleWithPerformer
+                                    title={getDisplayTitle(item?.title)}
+                                    createdBy={item?.createdBy}
+                                  />
+                                </h3>
+                                <NoteTooltip item={item} />
+                              </div>
 
                               {item?.extended !== true &&
                                 item?.PaymentLink &&
@@ -309,28 +344,34 @@ const BookingTimeLine = () => {
                               />
                             </div>
 
-                            {Number(item?.refundAmount ?? 0) > 0 ? (
-                              <AmountRow
-                                amount={item?.refundAmount}
-                                label="Refund"
-                                tone="danger"
-                              />
+                            {item?.dueType ? (
+                              <VehicleChangeDetails item={item} />
                             ) : (
-                              <AmountRow
-                                amount={
-                                  item?.updatedPendingAmount ||
-                                  item?.paymentAmount
-                                }
-                                {...getPaymentStatus(item)}
-                              />
-                            )}
+                              <>
+                                {Number(item?.refundAmount ?? 0) > 0 ? (
+                                  <AmountRow
+                                    amount={item?.refundAmount}
+                                    label="Refund"
+                                    tone="danger"
+                                  />
+                                ) : (
+                                  <AmountRow
+                                    amount={
+                                      item?.updatedPendingAmount ||
+                                      item?.paymentAmount
+                                    }
+                                    {...getPaymentStatus(item)}
+                                  />
+                                )}
 
-                            {item?.changeToVehicle &&
-                              item?.changeToVehicle != "" && (
-                                <p className="text-gray-700 leading-tight text-xs">
-                                  {item?.changeToVehicle}
-                                </p>
-                              )}
+                                {item?.changeToVehicle &&
+                                  item?.changeToVehicle != "" && (
+                                    <p className="text-gray-700 leading-tight text-xs">
+                                      {item?.changeToVehicle}
+                                    </p>
+                                  )}
+                              </>
+                            )}
 
                             {(item?.endDate || item?.extendDate) && (
                               <p className="text-gray-800 leading-tight text-xs">

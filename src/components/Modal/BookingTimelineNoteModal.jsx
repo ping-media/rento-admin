@@ -67,7 +67,7 @@ const BookingTimelineNoteModal = ({ open, setOpen, _id, index = null }) => {
       <div className="relative top-20 mx-auto shadow-xl rounded-md bg-white max-w-md">
         <div className="flex justify-between border-b p-2">
           <h2 className="text-theme font-semibold text-lg uppercase">
-            Add Extension Note
+            Add Note
           </h2>
           <button
             onClick={setOpen}

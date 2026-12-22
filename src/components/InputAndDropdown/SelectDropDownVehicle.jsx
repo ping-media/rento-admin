@@ -68,6 +68,13 @@ const SelectDropDownVehicle = ({
     }
   }, [defaultSelected?._id]);
 
+  // let the parent clear or replace the selection through the value prop
+  useEffect(() => {
+    if (!defaultSelected?._id) {
+      setInputSelect(value);
+    }
+  }, [value]);
+
   const handleOptionClick = (val) => {
     if (inputSelect === val._id) {
       setIsOpen(false);

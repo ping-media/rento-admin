@@ -238,6 +238,7 @@ const BookingDetails = () => {
           booking={booking}
           onVehicleChange={() => setIsRefresh((prev) => !prev)}
           setWhatsappModal={setWhatsappModal}
+          onTransferred={() => setIsRefresh((prev) => !prev)}
         />
       </div>
     </>

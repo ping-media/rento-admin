@@ -116,17 +116,17 @@ const UpdateBookingPayment = ({ id }) => {
         _id: id,
       };
 
-      if (result?.note !== "") {
-        data = {
-          ...data,
-          Note: {
-            key: `${currentUser?.firstName} (${currentUser?.userType})`,
-            value: result?.note,
-            noteType: "general",
-            createdAt: Date.now(),
-          },
-        };
-      }
+      // if (result?.note !== "") {
+      //   data = {
+      //     ...data,
+      //     Note: {
+      //       key: `${currentUser?.firstName} (${currentUser?.userType})`,
+      //       value: result?.note,
+      //       noteType: "general",
+      //       createdAt: Date.now(),
+      //     },
+      //   };
+      // }
 
       let finalData = data;
       let endpoint = "/createBooking";
@@ -134,12 +134,13 @@ const UpdateBookingPayment = ({ id }) => {
 
       // changing the payload when updating the payment for extend
       if (paymentFor === "extendVehicle") {
-        const { Note, bookingPrice, _id, ...rest } = data;
+        // const { Note, bookingPrice, _id, ...rest } = data;
+        const { bookingPrice, _id } = data;
         const newData = bookingPrice?.extendAmount?.find(
           (e) => e.id === paymentRecordId,
         );
         finalData = {
-          ...(Note ? { Note } : {}),
+          // ...(Note ? { Note } : {}),
           data: newData,
           extendId: paymentRecordId,
           _id,
@@ -158,6 +159,7 @@ const UpdateBookingPayment = ({ id }) => {
           "success",
         );
         // updating the timeline for booking
+        const note = result?.note?.trim();
         const timeLineData = {
           currentBooking_id: id,
           timeLine: [
@@ -166,6 +168,11 @@ const UpdateBookingPayment = ({ id }) => {
               date: Date.now(),
               paymentAmount: updateData?.amount,
               paymentMode: result?.PaymentMode || "",
+              ...(note && { paymentNote: note }),
+              createdBy: {
+                id: currentUser?._id,
+                firstName: currentUser?.firstName,
+              },
             },
           ],
         };
@@ -174,7 +181,8 @@ const UpdateBookingPayment = ({ id }) => {
         handleCloseModal();
         // for updating timeline redux data
         dispatch(updateTimeLineData(timeLineData));
-        const { _id, Note, ...dataForRedux } = data;
+        // const { _id, Note, ...dataForRedux } = data;
+        const { _id, ...dataForRedux } = data;
         return dispatch(handleUpdateDateForPayment(dataForRedux));
       }
       if (isUpdate !== true)

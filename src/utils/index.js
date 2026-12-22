@@ -885,6 +885,11 @@ const isValidIndianMobile = (value) => {
 const hasUnpaid = (list) =>
   list?.some((item) => item?.status !== "paid") ?? false;
 
+const isVehicleUnavailable = (vehicle) =>
+  vehicle?.vehicleStatus === "booked" ||
+  vehicle?.vehicleStatus === "maintenance" ||
+  vehicle?.pendingRideWarning !== null;
+
 export {
   formatDate,
   hasUnpaid,
@@ -939,4 +944,5 @@ export {
   formatTimeStampToDateNew,
   newGetDurationInDaysAndHours,
   isValidIndianMobile,
+  isVehicleUnavailable,
 };

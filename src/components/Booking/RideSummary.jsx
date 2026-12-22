@@ -1,5 +1,10 @@
 import React from "react";
 import { formatPrice } from "../../utils/index";
+import {
+  getTransferAdjustment,
+  withSettledDisplay,
+} from "../../utils/stationTransfer";
+// import VehicleChangeSummary from "./VehicleChangeSummary";
 
 const ExtendSummary = ({
   appliedPlans,
@@ -27,7 +32,6 @@ const ExtendSummary = ({
         <div>
           <span className="text-sm font-semibold capitalize">
             {`${Number(item?.id || 0) + 1}.`} Extension
-            {/* {camelCaseToSpaceSeparated(item?.title)} */}
           </span>
           <span className="text-sm font-semibold mx-1">:</span>
           {bookingDuration && (
@@ -107,9 +111,11 @@ const ExtendSummary = ({
 const RideSummary = ({
   appliedPlans,
   daysBreakdown,
-  item,
+  // item,
+  item: rawItem,
   mainBookingDuration,
 }) => {
+  const item = withSettledDisplay(rawItem);
   const weekend =
     daysBreakdown?.length > 0
       ? daysBreakdown?.filter((day) => day.isWeekend === true)
@@ -120,6 +126,7 @@ const RideSummary = ({
       : [];
 
   const isDiscountApplied = item.isDiscountZero || item.discountTotalPrice > 0;
+  const adjustment = getTransferAdjustment(item);
 
   const bookingDuration =
     mainBookingDuration || (weekDays?.length ?? 0) + (weekend?.length ?? 0);
@@ -204,6 +211,15 @@ const RideSummary = ({
       {Number(item?.extraAddonPrice ?? 0) > 0 ? (
         <div className="text-xs">
           <span>Accessories: ₹{item.extraAddonPrice}</span>
+        </div>
+      ) : null}
+      {/* <VehicleChangeSummary item={item} /> */}
+      {adjustment !== 0 ? (
+        <div className="text-xs">
+          <span>
+            {adjustment > 0 ? "Extra charge" : "Discount"} by admin:{" "}
+            {adjustment > 0 ? "+" : "-"} ₹{formatPrice(Math.abs(adjustment))}
+          </span>
         </div>
       ) : null}
     </div>

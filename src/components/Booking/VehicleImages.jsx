@@ -5,6 +5,7 @@ import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 import { postMultipleData } from "../../Data";
 import { patchPickupImageFile } from "../../Redux/VehicleSlice/VehicleSlice";
 const ReplaceImageModal = lazy(() => import("../Modal/ReplaceImageModal"));
+import { getPhotoLabel } from "../../utils/Helper/getPhotoLabel";
 
 const VehicleImages = ({
   pickupImage,
@@ -77,20 +78,23 @@ const VehicleImages = ({
 
   return (
     <>
-      <div
-        className="flex items-center gap-3 sm:gap-2 flex-wrap"
-        id="vehicle-gallery"
-      >
-        {files?.map(([key, value]) => (
-          <PhotoView
-            item={value}
-            className="w-14 lg:w-20 h-14 lg:h-20"
-            uniqueId={"vehicle-gallery"}
-            key={key}
-            onReplaceClick={
-              canReplace && type === "pickup" ? setReplaceTarget : undefined
-            }
-          />
+      <div className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
+        {files.map(([key, value], index) => (
+          <figure key={key} className="min-w-0">
+            <PhotoView
+              item={value}
+              className="w-full aspect-square [&>a]:block [&>a]:w-full [&>a]:h-full"
+              uniqueId={`vehicle-${type}-${index}`}
+              onReplaceClick={
+                canReplace && type === "pickup" ? setReplaceTarget : undefined
+              }
+            />
+            {type === "pickup" && (
+              <figcaption className="mt-1 truncate text-center text-xs lg:text-sm capitalize text-gray-600">
+                {getPhotoLabel(value, key)}
+              </figcaption>
+            )}
+          </figure>
         ))}
       </div>
 
