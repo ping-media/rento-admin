@@ -121,8 +121,8 @@ const BookingDetail = ({
 
   if (!booking) return <DetailsSkeleton />;
 
-  const CancelNotes =
-    booking?.notes?.filter((note) => note.noteType === "cancel") ?? [];
+  // const CancelNotes =
+  //   booking?.notes?.filter((note) => note.noteType === "cancel") ?? [];
 
   // combining data for use
   const data = useMemo(
