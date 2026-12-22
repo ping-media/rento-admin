@@ -197,7 +197,7 @@ const VehicleDocumentsManager = ({ vehicleTableId }) => {
               {preview.isPdf ? (
                 <PdfViewer
                   url={preview.url}
-                  token={null}
+                  // token={null}
                   onReady={() => setPreviewReady(true)}
                 />
               ) : (

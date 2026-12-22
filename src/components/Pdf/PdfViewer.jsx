@@ -9,7 +9,7 @@ const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.25;
 
 // Draws every page onto a canvas. No toolbar, no download, no sidebar.
-const PdfViewer = ({ url, token, onReady }) => {
+const PdfViewer = ({ url, onReady }) => {
   const containerRef = useRef(null);
   const wrapperRef = useRef(null);
   const [zoom, setZoom] = useState(1);
@@ -26,10 +26,10 @@ const PdfViewer = ({ url, token, onReady }) => {
 
     (async () => {
       try {
-        const headers = token
-          ? { token, Authorization: `Bearer ${token}` }
-          : {};
-        const resp = await fetch(url, { headers });
+        // const headers = token
+        //   ? { token, Authorization: `Bearer ${token}` }
+        //   : {};
+        const resp = await fetch(url, { credentials: "include" });
         if (!resp.ok) throw new Error("Failed to load PDF");
         const data = new Uint8Array(await resp.arrayBuffer());
         loadingTask = pdfjsLib.getDocument({ data });
@@ -82,7 +82,7 @@ const PdfViewer = ({ url, token, onReady }) => {
         // already destroyed, nothing to do
       }
     };
-  }, [url, token]);
+  }, [url]);
 
   const changeZoom = (delta) =>
     setZoom((z) =>
