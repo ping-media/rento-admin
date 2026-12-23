@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import PhotoView from "../Form/User Components/PhotoView";
 import React, { lazy, Suspense, useState } from "react";
 import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
@@ -15,7 +15,6 @@ const VehicleImages = ({
   canReplace = false,
 }) => {
   const dispatch = useDispatch();
-  // const { token } = useSelector((state) => state.user);
   const [replaceTarget, setReplaceTarget] = useState(null);
 
   const rawFiles =
@@ -78,13 +77,16 @@ const VehicleImages = ({
 
   return (
     <>
-      <div className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
-        {files.map(([key, value], index) => (
+      <div
+        id={`vehicle-gallery-${type}`}
+        className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3"
+      >
+        {files.map(([key, value]) => (
           <figure key={key} className="min-w-0">
             <PhotoView
               item={value}
               className="w-full aspect-square [&>a]:block [&>a]:w-full [&>a]:h-full"
-              uniqueId={`vehicle-${type}-${index}`}
+              uniqueId={`vehicle-gallery-${type}`}
               onReplaceClick={
                 canReplace && type === "pickup" ? setReplaceTarget : undefined
               }
