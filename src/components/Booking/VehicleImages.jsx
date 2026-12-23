@@ -5,6 +5,7 @@ import { handleAsyncError } from "../../utils/Helper/handleAsyncError";
 import { postMultipleData } from "../../Data";
 import { patchPickupImageFile } from "../../Redux/VehicleSlice/VehicleSlice";
 const ReplaceImageModal = lazy(() => import("../Modal/ReplaceImageModal"));
+import { useGalleryLightbox } from "../../hooks/use-gallery-lightbox";
 import { getPhotoLabel } from "../../utils/Helper/getPhotoLabel";
 
 const VehicleImages = ({
@@ -16,6 +17,7 @@ const VehicleImages = ({
 }) => {
   const dispatch = useDispatch();
   const [replaceTarget, setReplaceTarget] = useState(null);
+  const openGallery = useGalleryLightbox();
 
   const rawFiles =
     type === "pickup"
@@ -42,7 +44,6 @@ const VehicleImages = ({
       const response = await postMultipleData(
         "/replace-pickup-image",
         formData,
-        // token,
       );
 
       if (!response?.success) {
@@ -78,15 +79,15 @@ const VehicleImages = ({
   return (
     <>
       <div
-        id={`vehicle-gallery-${type}`}
         className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3"
+        onClickCapture={openGallery}
       >
-        {files.map(([key, value]) => (
+        {files.map(([key, value], index) => (
           <figure key={key} className="min-w-0">
             <PhotoView
               item={value}
               className="w-full aspect-square [&>a]:block [&>a]:w-full [&>a]:h-full"
-              uniqueId={`vehicle-gallery-${type}`}
+              uniqueId={`vehicle-${type}-${index}`}
               onReplaceClick={
                 canReplace && type === "pickup" ? setReplaceTarget : undefined
               }
