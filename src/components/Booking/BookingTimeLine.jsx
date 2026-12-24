@@ -35,6 +35,7 @@ import { isHiddenEvent } from "./_components/timeline/timelineConfig";
 const BookingTimelineNoteModal = lazy(
   () => import("../../components/Modal/BookingTimelineNoteModal"),
 );
+import PaymentReceivedDetails from "./_components/timeline/PaymentReceivedDetails";
 
 const getDisplayTitle = (title) => {
   if (title === "Booking Extended by User") return "Extension by User";
@@ -316,7 +317,7 @@ const BookingTimeLine = () => {
                                 )}
                               </div>
                             )}
-
+                            <PaymentReceivedDetails item={item} />
                             <ServiceDetails item={item} />
                           </>
                         ) : (

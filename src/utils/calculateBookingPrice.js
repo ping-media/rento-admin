@@ -17,7 +17,8 @@ export const calculateBookingPrice = (price) => {
     if (price.discountTotalPrice > 0) {
       total += Number(price.discountTotalPrice);
     } else {
-      total += Number(price.totalPrice || 0) + Number(price.tax || 0);
+      // total += Number(price.totalPrice || 0) + Number(price.tax || 0);
+      total += Number(price.totalPrice || 0);
     }
     // Add only the delta — not newAmount alone
     total +=
@@ -26,7 +27,8 @@ export const calculateBookingPrice = (price) => {
   } else if (price.discountTotalPrice > 0) {
     total += Number(price.discountTotalPrice);
   } else {
-    total += Number(price.totalPrice || 0) + Number(price.tax || 0);
+    // total += Number(price.totalPrice || 0) + Number(price.tax || 0);
+    total += Number(price.totalPrice || 0);
   }
 
   // diffAmount adjustments

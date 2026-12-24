@@ -11,34 +11,8 @@ import { isValidIndianMobile } from "../utils";
 import { handleAsyncError } from "../utils/Helper/handleAsyncError";
 import { handleWhatsappLink } from "../utils/whatsapp";
 import { calculateBookingPrice } from "../utils/calculateBookingPrice";
-
-// const isDev = import.meta.env.VITE_ENV === "development";
-
-const getPartialRemaining = (bp) => {
-  if (!bp) return 0;
-  if (bp.AmountLeftAfterUserPaid?.status !== "unpaid") return 0;
-
-  const base =
-    Number(bp.discountTotalPrice) > 0
-      ? Number(bp.discountTotalPrice)
-      : Number(bp.totalPrice || 0) + Number(bp.tax || 0);
-
-  // latest merged vehicle-change difference (same rule as calculateBookingPrice)
-  const merged = (Array.isArray(bp.diffAmount) ? bp.diffAmount : [])
-    .filter(
-      (d) =>
-        d?.title === "changedVehicle" &&
-        d?.mergedIntoBookingBalance &&
-        Number(d?.newAmount) > Number(d?.oldAmount),
-    )
-    .at(-1);
-
-  const mergedDelta = merged
-    ? Number(merged.newAmount || 0) - Number(merged.oldAmount || 0)
-    : 0;
-
-  return Math.max(0, base + mergedDelta - Number(bp.userPaid || 0));
-};
+import { resolveSecurityDeposit } from "../utils/securityDeposit";
+import { buildRideStartTimeline } from "../utils/rideStartTimeline";
 
 const useRideStart = ({
   isBookingIdPresent,
@@ -78,6 +52,7 @@ const useRideStart = ({
     rideOtp: "",
     altContact: "",
     address: "",
+    securityDeposit: "",
   });
   const [cachedVehicles, setCachedVehicles] = useState(null);
 
@@ -203,6 +178,18 @@ const useRideStart = ({
         );
       }
 
+      const deposit = resolveSecurityDeposit(
+        formValues.securityDeposit,
+        currentBooking?.vehicleBasic?.refundableDeposit,
+      );
+
+      if (deposit.error) {
+        setLoading(false);
+        return handleAsyncError(dispatch, deposit.error);
+      }
+
+      finalFormData.set("securityDeposit", deposit.value);
+
       // for paymentmethod update in booking price
       const updatePaymentMode =
         finalFormData.get("PaymentMode") ||
@@ -249,11 +236,7 @@ const useRideStart = ({
         );
       }
 
-      const responseImage = await postData(
-        "/start-ride",
-        finalFormData,
-        //  token
-      );
+      const responseImage = await postData("/start-ride", finalFormData);
 
       if (responseImage?.status === 200) {
         setImage({
@@ -264,7 +247,6 @@ const useRideStart = ({
           odoMeterReading: null,
           others: null,
         });
-        // setImageUrl([]);
         setImageUrl({
           vehicleFront: "",
           vehicleLeft: "",
@@ -310,71 +292,84 @@ const useRideStart = ({
           };
         }
 
+        updatedBooking = {
+          ...updatedBooking,
+          vehicleBasic: {
+            ...updatedBooking.vehicleBasic,
+            refundableDeposit: deposit.value,
+          },
+        };
+
         dispatch(handleInvoiceCreated(updatedBooking));
+        const timeLineData = buildRideStartTimeline({
+          booking: currentBooking,
+          isChange,
+          role: loggedInRole,
+          user,
+          vehicleNumber:
+            responseImage?.vehicleNumber?.trim() ||
+            currentBooking?.vehicleBasic?.vehicleNumber,
+          paymentMode: updatePaymentMode,
+          securityDeposit: deposit.value,
+        });
+        await postData("/createTimeline", timeLineData);
+        dispatch(updateTimeLineData(timeLineData));
         // updating the timeline for booking
-        const isRideStart =
-          (vehicleMaster && vehicleMaster[0]?.rideStatus === "ongoing") ||
-          false;
+        // const isRideStart =
+        //   (vehicleMaster && vehicleMaster[0]?.rideStatus === "ongoing") ||
+        //   false;
 
-        const changeUnpaidAmount =
-          vehicleMaster &&
-          (vehicleMaster[0]?.bookingPrice?.diffAmount || []).reduce(
-            (sum, item) => {
-              return item.status !== "paid" ? sum + item.amount : sum;
-            },
-            0,
-          );
+        // const changeUnpaidAmount =
+        //   vehicleMaster &&
+        //   (vehicleMaster[0]?.bookingPrice?.diffAmount || []).reduce(
+        //     (sum, item) => {
+        //       return item.status !== "paid" ? sum + item.amount : sum;
+        //     },
+        //     0,
+        //   );
 
-        let amount = 0;
+        // let amount = 0;
 
         // adding remaning amount
-        if (vehicleMaster[0]?.paymentMethod === "partiallyPay") {
-          amount =
-            vehicleMaster[0]?.bookingPrice?.AmountLeftAfterUserPaid &&
-            vehicleMaster[0]?.bookingPrice?.AmountLeftAfterUserPaid?.status ===
-              "unpaid"
-              ? vehicleMaster[0]?.bookingPrice?.AmountLeftAfterUserPaid?.amount
-              : 0;
-        } else if (vehicleMaster[0]?.paymentMethod === "cash") {
-          amount = calculateBookingPrice(vehicleMaster[0]?.bookingPrice);
-          // amount =
-          //   vehicleMaster[0]?.bookingPrice?.discountTotalPrice > 0
-          //     ? vehicleMaster[0]?.bookingPrice?.discountTotalPrice
-          //     : vehicleMaster[0]?.bookingPrice?.totalPrice;
-        }
+        // if (vehicleMaster[0]?.paymentMethod === "partiallyPay") {
+        //   amount =
+        //     vehicleMaster[0]?.bookingPrice?.AmountLeftAfterUserPaid &&
+        //     vehicleMaster[0]?.bookingPrice?.AmountLeftAfterUserPaid?.status ===
+        //       "unpaid"
+        //       ? vehicleMaster[0]?.bookingPrice?.AmountLeftAfterUserPaid?.amount
+        //       : 0;
+        // } else if (vehicleMaster[0]?.paymentMethod === "cash") {
+        //   amount = calculateBookingPrice(vehicleMaster[0]?.bookingPrice);
+        // }
 
-        const TimelineVehicleNumber =
-          responseImage?.vehicleNumber?.trim() !== ""
-            ? responseImage.vehicleNumber
-            : vehicleMaster[0]?.vehicleBasic?.vehicleNumber;
+        // const TimelineVehicleNumber =
+        //   responseImage?.vehicleNumber?.trim() !== ""
+        //     ? responseImage.vehicleNumber
+        //     : vehicleMaster[0]?.vehicleBasic?.vehicleNumber;
 
-        const timeLineData = {
-          currentBooking_id: vehicleMaster && vehicleMaster[0]?._id,
-          timeLine: [
-            {
-              title:
-                isChange && isChange === true && isRideStart
-                  ? `Ride Updated by ${loggedInRole}`
-                  : `Ride Started by ${loggedInRole}`,
-              date: Date.now(),
-              vehicleName: vehicleMaster[0]?.vehicleName,
-              vehicleNumber: TimelineVehicleNumber,
-              remaining_amount: amount,
-              paymentMode: !isChange ? updatePaymentMode : "",
-              createdBy: {
-                id: user._id,
-                firstName: user.firstName,
-              },
-            },
-          ],
-        };
-        await postData(
-          "/createTimeline",
-          timeLineData,
-          //  token
-        );
+        // const timeLineData = {
+        //   currentBooking_id: vehicleMaster && vehicleMaster[0]?._id,
+        //   timeLine: [
+        //     {
+        //       title:
+        //         isChange && isChange === true && isRideStart
+        //           ? `Ride Updated by ${loggedInRole}`
+        //           : `Ride Started by ${loggedInRole}`,
+        //       date: Date.now(),
+        //       vehicleName: vehicleMaster[0]?.vehicleName,
+        //       vehicleNumber: TimelineVehicleNumber,
+        //       remaining_amount: amount,
+        //       paymentMode: !isChange ? updatePaymentMode : "",
+        //       createdBy: {
+        //         id: user._id,
+        //         firstName: user.firstName,
+        //       },
+        //     },
+        //   ],
+        // };
+        // await postData("/createTimeline", timeLineData);
         // for updating timeline redux data
-        dispatch(updateTimeLineData(timeLineData));
+        // dispatch(updateTimeLineData(timeLineData));
 
         handleAsyncError(dispatch, responseImage?.message, "success");
         handleWhatsappLink(

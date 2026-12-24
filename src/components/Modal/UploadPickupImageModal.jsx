@@ -172,6 +172,16 @@ const UploadPickupImageModal = ({
               </div>
               <div className="w-full lg:w-[48%]">
                 <Input
+                  type="number"
+                  item="securityDeposit"
+                  placeholder={"Enter security deposit (optional)"}
+                  isLabel={false}
+                  defaultValue={formValues.securityDeposit}
+                  afterOnChange={handleFormValueChange("securityDeposit")}
+                />
+              </div>
+              <div className="w-full">
+                <Input
                   item="address"
                   placeholder={"Enter Address"}
                   require={loggedInRole !== "admin" ? true : false}
