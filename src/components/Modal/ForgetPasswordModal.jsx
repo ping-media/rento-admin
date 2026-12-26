@@ -91,7 +91,7 @@ const ForgetPasswordModal = ({ userType = "", contact = "" }) => {
     return handleSendOtp(
       "/otpGenerat",
       data,
-      (token = null),
+      null,
       dispatch,
       handleAsyncError,
       setOtpLoading,

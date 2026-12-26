@@ -14,6 +14,11 @@ export default defineConfig(({ mode }) => {
       // host: true,
       port: 5174,
       proxy: {
+        "/backend": {
+          target: "http://localhost:8080",
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/backend/, "api"),
+        },
         "/api": {
           target: "https://maps.googleapis.com",
           changeOrigin: true,

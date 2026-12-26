@@ -18,15 +18,28 @@ import RepairRequestModal from "../Modal/RepairRequestModal";
 import useStationScope from "../../hooks/use-station-scope";
 import SimpleTable from "./SimpleTable";
 import ModalWrapper from "../Modal/ModalWrapper";
+import { getDateAndTime } from "../../utils/dateTime";
 
-const formatDateTimeIN = (timestring) => {
-  if (!timestring) return { date: "NA", time: "NA" };
-  const fullDateTime = formatFullDateAndTime(timestring);
+// const formatDateTimeIN = (timestring) => {
+//   if (!timestring) return { date: "NA", time: "NA" };
+//   const fullDateTime = formatFullDateAndTime(timestring);
 
-  const date = `${fullDateTime.split(",")[0].trim()}, ${fullDateTime.split(",")[1].trim()}`;
-  const time = `${fullDateTime.split(",")[2].trim()}`;
+//   const date = `${fullDateTime.split(",")[0].trim()}, ${fullDateTime.split(",")[1].trim()}`;
+//   const time = `${fullDateTime.split(",")[2].trim()}`;
 
-  return { date, time };
+//   return { date, time };
+// };
+
+const renderDateTime = (value) => {
+  const { date, time } = getDateAndTime(value, "NA");
+
+  return (
+    <>
+      {date}
+      <br />
+      {time}
+    </>
+  );
 };
 
 const MaintenanceTable = ({ isMaintenanceAdd }) => {
@@ -95,35 +108,45 @@ const MaintenanceTable = ({ isMaintenanceAdd }) => {
   }, [loading, vehicleMaster, limit, currentPage, isMaintenanceAdd]);
 
   const maintenanceColumns = [
+    // {
+    //   key: "startDate",
+    //   label: "Starting Date",
+    //   render: (item) => {
+    //     const { date, time } = formatDateTimeIN(item?.startDate);
+    //     return (
+    //       <>
+    //         {date}
+    //         <br />
+    //         {time}
+    //       </>
+    //     );
+    //   },
+    // },
+    // {
+    //   key: "endDate",
+    //   label: "Ending Date",
+    //   render: (item) => {
+    //     const endDate = item?.actualEndDate || item?.endDate;
+    //     const { date, time } = formatDateTimeIN(endDate);
+
+    //     return (
+    //       <>
+    //         {date}
+    //         <br />
+    //         {time}
+    //       </>
+    //     );
+    //   },
+    // },
     {
       key: "startDate",
       label: "Starting Date",
-      render: (item) => {
-        const { date, time } = formatDateTimeIN(item?.startDate);
-        return (
-          <>
-            {date}
-            <br />
-            {time}
-          </>
-        );
-      },
+      render: (item) => renderDateTime(item?.startDate),
     },
     {
       key: "endDate",
       label: "Ending Date",
-      render: (item) => {
-        const endDate = item?.actualEndDate || item?.endDate;
-        const { date, time } = formatDateTimeIN(endDate);
-
-        return (
-          <>
-            {date}
-            <br />
-            {time}
-          </>
-        );
-      },
+      render: (item) => renderDateTime(item?.actualEndDate || item?.endDate),
     },
     {
       key: "reason",

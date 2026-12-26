@@ -16,16 +16,18 @@ const VehiclePlanModal = ({
   title = "Vehicle Package List",
   info = null,
 }) => {
+  // sorting based on duration in ascending order
+  const sortedPlans = useMemo(
+    () =>
+      [...planData].sort(
+        (a, b) => Number(a.planDuration) - Number(b.planDuration),
+      ),
+    [planData],
+  );
+
   if (!isPlanModalActive) return null;
 
   const hasData = planData.length > 0;
-
-  // sorting based on duration in ascending order
-  const sortedPlans = useMemo(() => {
-    return [...planData].sort(
-      (a, b) => Number(a.planDuration) - Number(b.planDuration),
-    );
-  }, [planData]);
 
   return (
     <div className="fixed z-40 inset-0 bg-gray-900 bg-opacity-60 overflow-y-auto h-full w-full px-4">

@@ -1,5 +1,6 @@
 import { bookingDetailsPath, money, personName } from "../../utils/maintenance";
 import { format } from "date-fns";
+import { Link } from "react-router-dom";
 
 const fmt = (d) => (d ? format(new Date(d), "dd MMM, yyyy") : "--");
 // const fmt = (d) => (d ? new Date(d).toLocaleDateString("en-IN") : "--");

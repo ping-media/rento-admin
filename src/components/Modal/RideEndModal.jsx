@@ -13,7 +13,7 @@ import {
   formatDateToISO,
   formatNumber,
   formatPrice,
-  getDurationInDaysAndHours,
+  // getDurationInDaysAndHours,
   hasUnpaid,
   newGetDurationInDaysAndHours,
 } from "../../utils/index";
@@ -76,7 +76,7 @@ const RideEndModal = ({ id, setRatingActive, setWhatsappModal }) => {
 
   const hasVehicleChanges = pickupData.length > 0;
 
-  if (!booking) return null;
+  // if (!booking) return null;
 
   const calculateLateFeeBeforeRidend = () => {
     const {
@@ -193,7 +193,7 @@ const RideEndModal = ({ id, setRatingActive, setWhatsappModal }) => {
   };
 
   useEffect(() => {
-    if (EndMeterReading === 0) return;
+    if (!booking || EndMeterReading === 0) return;
     calculateLateFeeBeforeRidend();
   }, [meterDebounceValue]);
 
@@ -282,6 +282,8 @@ const RideEndModal = ({ id, setRatingActive, setWhatsappModal }) => {
   };
 
   useEffect(() => {
+    if (!booking) return;
+
     if (vehiclePickupImage !== null) {
       setOldMeterReading(vehiclePickupImage[0]?.startMeterReading);
     } else if (booking?.pickupImage !== null) {
@@ -304,6 +306,8 @@ const RideEndModal = ({ id, setRatingActive, setWhatsappModal }) => {
   const hasPendingPayments =
     hasUnpaid(booking?.bookingPrice?.diffAmount) ||
     hasUnpaid(booking?.bookingPrice?.extendAmount);
+
+  if (!booking) return null;
 
   return (
     <div
